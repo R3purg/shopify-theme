@@ -48,9 +48,8 @@
     },
     "search": {
       "title": "Search",
-      "empty_html": "<p>Start typing to see results<\/p>",
-      "continue_shopping": "Continue Shopping",
       "input_label": "Search our store...",
+      "placeholder": "Search cardigans, sweaters...",
       "btn_label": "Search",
       "suggestions": "Suggestions",
       "products": "Products",
@@ -92,6 +91,7 @@
     },
     "newsletter": {
       "input_label": "Enter your email address...",
+      "placeholder": "Your email",
       "confirmation_text": "Thanks for subscribing, you'll hear from us soon.",
       "submit_button": "Subscribe"
     },
@@ -116,8 +116,8 @@
     "localization": {
       "title": "Localization"
     },
-    "payment_icons": {
-      "secure": "100% secure & protected payments"
+    "footer": {
+      "rights_reserved": "All rights reserved."
     },
     "password_page": {
       "input_label": "Password",
@@ -171,7 +171,7 @@
     }
   },
   "cart": {
-    "title": "Cart",
+    "title": "Your Cart",
     "empty_html": "<p>Your cart is currently empty<\/p>",
     "continue_shopping": "Continue Shopping",
     "quantity": "Quantity",

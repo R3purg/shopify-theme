@@ -194,22 +194,7 @@ class ProductMediaGallery extends HTMLElement {
 
   setStickyPosition () {
     if (this.closest('.product-main') && window.matchMedia('(min-width: 1200px)').matches) {
-      const headerGroup = document.querySelector('#header-group.sticky-top')
-
-      let oldScroll = window.scrollY
-
-      window.addEventListener('scroll', () => {
-        const newScroll = window.scrollY
-        if (newScroll > oldScroll) {
-          if (newScroll > headerGroup.clientHeight) {
-            this.style.top = '20px'
-          }
-        } else if (newScroll < oldScroll) {
-          this.style.top = `${headerGroup.clientHeight + 20}px`
-        }
-
-        oldScroll = Math.max(window.scrollY, 0)
-      })
+      this.style.top = `${(document.querySelector('.header-navbar')?.offsetHeight || 0) + 20}px`
     }
   }
 

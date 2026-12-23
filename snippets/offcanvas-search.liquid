@@ -14,7 +14,7 @@
 
 <div
   id="offcanvas-search"
-  class="offcanvas-search offcanvas offcanvas-end" 
+  class="offcanvas-search offcanvas offcanvas-top" 
   tabindex="-1" 
   aria-labelledby="offcanvas-search-label">
   <predictive-search 
@@ -24,20 +24,16 @@
     data-show-quick-view="{{ settings.search_show_quick_view }}"
     data-quick-view-btn-color="{{ settings.search_quick_view_btn_color }}"
     data-resources-type="{{ resources_type }}">
-    <div class="offcanvas-header">
-      <h2 id="offcanvas-search-label" class="offcanvas-title">
-        {{ 'general.search.title' | t }}
-      </h2>
-      <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="{{ 'general.accessibility.close' | t }}">
-        {% render 'svg-icons', icon: 'x' %}
-      </button>
-    </div> 
+    <h2 id="offcanvas-search-label" class="visually-hidden">
+      {{ 'general.search.title' | t }}
+    </h2>
     <div class="offcanvas-body">
-      <form action="{{ routes.search_url }}" class="search-form mb-6" method="get" role="search">
+      <form action="{{ routes.search_url }}" class="search-form" method="get" role="search">
         <input name="options[prefix]" type="hidden" value="last">
-        <div class="form-control-wrapper">
+        <div class="search-panel__row">
+          {% render 'svg-icons', icon: 'search', size: 20 %}
           <input
-            class="form-control"
+            class="search-panel__input"
             type="search"
             name="q"
             value="{{ search.terms | escape }}"
@@ -48,24 +44,18 @@
             aria-haspopup="listbox"
             aria-autocomplete="list"
             aria-label="{{ 'general.search.input_label' | t }}"
-            placeholder="{{ 'general.search.input_label' | t }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
             autocorrect="off" 
             autocomplete="off" 
             autocapitalize="off"
             spellcheck="false">
-          <button type="submit" class="btn btn-link" aria-label="{{ 'general.search.btn_label' | t }}">
-            {% render 'svg-icons', icon: 'search', size: 20, class: '' %}
+          <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="{{ 'general.accessibility.close' | t }}">
+            {% render 'svg-icons', icon: 'x' %}
           </button>
         </div>
         <div id="predictive-search" tabindex="-1"></div>
         <span id="predictive-search-status" class="visually-hidden" role="status"></span>
       </form>
-      <div class="search-empty pt-4 pb-11 text-center" {% if settings.rtl_langs contains request.locale.iso_code %}hidden{% endif %}>
-        {{ 'general.search.empty_html' | t }} 
-        <button class="btn btn-outline-primary" type="button" data-bs-dismiss="offcanvas">
-          {{ 'general.search.continue_shopping' | t }}
-        </button>
-      </div>
     </div>
   </predictive-search>
 </div>

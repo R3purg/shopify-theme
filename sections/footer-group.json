@@ -5,26 +5,41 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "8b92bb0f-7aaa-4462-8660-b6a23bd9c31c": {
+        "brand": {
+          "type": "newsletter",
+          "settings": {
+            "title": "",
+            "description": "<p>Join our list for new colorways, restocks, and studio notes — one email a week, never more.</p>",
+            "button_label": "Join"
+          }
+        },
+        "shop": {
           "type": "menu",
           "settings": {
-            "menu": "",
-            "title_font_size": "fs-xl",
+            "menu": "footer-shop",
             "title": "Shop"
           }
         },
-        "7468602d-7e94-4bd5-9673-02b2f8269581": {
+        "help": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer-help",
+            "title": "Help"
+          }
+        },
+        "company": {
           "type": "menu",
           "settings": {
             "menu": "footer",
-            "title_font_size": "fs-xl",
-            "title": "Policies"
+            "title": "Company"
           }
         }
       },
       "block_order": [
-        "8b92bb0f-7aaa-4462-8660-b6a23bd9c31c",
-        "7468602d-7e94-4bd5-9673-02b2f8269581"
+        "brand",
+        "shop",
+        "help",
+        "company"
       ],
       "settings": {
         "bg_color": "bg-secondary",
@@ -35,11 +50,11 @@
         "border_bottom_width": 0,
         "border_color": "border-white",
         "border_opacity": 100,
-        "social_icons": true,
+        "social_icons": false,
         "show_payment_icons": true,
         "show_powered_by": false,
-        "pt": 10,
-        "pb": 7
+        "pt": 13,
+        "pb": 9
       }
     }
   },

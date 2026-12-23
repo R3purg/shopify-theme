@@ -1,0 +1,74 @@
+<div id="mobile-menu" class="mobile-menu navbar-only-mobile collapse">
+  <nav class="container" aria-label="{{ 'general.accessibility.menu' | t }}">
+    <ul class="mobile-menu__list list-unstyled mb-0">
+      {% for link in linklists[block.settings.main_menu].links %}
+        <li>
+          {% if link.links == blank %}
+            <a 
+              class="mobile-menu__link {% if link.active %}active{% endif %}" 
+              href="{{ link.url }}" 
+              {% if link.active %}aria-current="page"{% endif %}>
+              {{ link.title }}
+            </a>
+          {% else %}
+            <button 
+              class="mobile-menu__link {% if link.child_active %}active{% endif %}" 
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mobile-menu-collapse-{{ forloop.index }}" 
+              aria-controls="mobile-menu-collapse-{{ forloop.index }}"
+              aria-expanded="{% if link.child_active %}true{% else %}false{% endif %}">
+              {{ link.title }}
+              {% render 'svg-icons', icon: 'chevron-down', size: 18 %}
+            </button>
+            <div id="mobile-menu-collapse-{{ forloop.index }}" class="collapse {% if link.child_active %}show{% endif %}">
+              <ul class="list-unstyled mb-0 ps-6">
+                {% for child_link in link.links %}
+                  <li>
+                    {% if child_link.title == '-' %}
+                      <hr class="my-3">
+                    {% else %}
+                      <a 
+                        class="mobile-menu__link {% if child_link.active %}active{% endif %}" 
+                        href="{{ child_link.url }}"
+                        {% if child_link.active %}aria-current="page"{% endif %}>
+                        {{ child_link.title }}
+                      </a>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+      {% if settings.search %}
+        <li>
+          <a class="mobile-menu__link" href="#offcanvas-search" data-bs-toggle="offcanvas" aria-controls="offcanvas-search" role="button">
+            {{ 'general.accessibility.search' | t }}
+          </a>
+        </li>
+      {% endif %}
+      {% if shop.customer_accounts_enabled %}
+        <li>
+          <a class="mobile-menu__link" href="{{ routes.account_url }}">
+            {{ 'general.accessibility.account' | t }}
+          </a>
+        </li>
+      {% endif %}
+      {% if localization.available_countries.size > 1 %}
+        <li>
+          <a class="mobile-menu__link" href="#modal-localization" data-bs-toggle="modal" aria-controls="modal-localization" role="button">
+            {{ localization.country.name }}
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+
+    {% if block.settings.social_icons %}
+      <div class="social-icons-wrapper text-center pt-4">
+        {% render 'social-icons', show_title: false %}
+      </div>
+    {% endif %}
+  </nav>
+</div>

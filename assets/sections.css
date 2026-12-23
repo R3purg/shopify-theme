@@ -6,12 +6,9 @@
 /*
   Header
 */
+/* Lets the navbar stick to the viewport while the announcement bar scrolls away. */
 #header-group {
-  transition: transform .4s ease-out;
-}
-
-#header-group.hide {
-  transform: translateY(-100%);
+  display: contents;
 }
 
 /* 
@@ -97,15 +94,15 @@
   transition: transform 0.3s ease-in-out, opacity 0.2s ease-in-out;
 }
 
-.svg-icon-menu-close line:nth-child(1) {
+[aria-expanded="true"] .svg-icon-menu line:nth-child(1) {
   transform: rotate(45deg) translate(6px, -12px);
 }
  
-.svg-icon-menu-close line:nth-child(2) {
+[aria-expanded="true"] .svg-icon-menu line:nth-child(2) {
   opacity: 0;
 }
 
-.svg-icon-menu-close line:nth-child(3) {
+[aria-expanded="true"] .svg-icon-menu line:nth-child(3) {
   transform: rotate(-45deg) translate(-12px, 0px);
 }
 
@@ -147,27 +144,6 @@ body.navbar-dropdown-open #footer-group::after {
 #footer {
   border-top-style: solid;
   border-bottom-style: solid;
-}
-
-#footer .footer-block .title span {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  background: linear-gradient(to right, rgba(var(--text-color-rgb), .1), transparent);
-  border-radius: var(--bs-border-radius);
-}
-
-#footer .nav-link {
-  transition: all .2s ease-out;
-  background-color: transparent;
-}
-
-#footer .nav:hover .nav-link {
-  opacity: .6;
-}
-
-#footer .nav:hover .nav-link:hover,
-#footer .nav:hover .nav-link:focus { 
-  opacity: 1;
 }
 
 #footer .social-icons {

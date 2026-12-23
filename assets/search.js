@@ -12,9 +12,6 @@ class PredictiveSearch extends HTMLElement {
     this.results = this.form.querySelector('#predictive-search')
     this.status = this.form.querySelector('#predictive-search-status')
 
-    this.emptyContainer = this.querySelector('.search-empty')
-    this.cartUpsells = this.querySelector('.cart-upsells')
-
     this.input.addEventListener('input', window.theme.debounce((event) => {
       this.getSearchResults()
     }, 300).bind(this))
@@ -29,7 +26,7 @@ class PredictiveSearch extends HTMLElement {
     const searchTerm = this.input.value.trim()
 
     if (searchTerm.length) {
-      const response = await fetch(`${window.Shopify.routes.predictive_search_url}?q=${searchTerm}&resources[type]=${this.dataset.resourcesType}&resources[limit]=10&section_id=predictive-search`)
+      const response = await fetch(`${window.Shopify.routes.predictive_search_url}?q=${encodeURIComponent(searchTerm)}&resources[type]=${this.dataset.resourcesType}&resources[limit]=10&section_id=predictive-search`)
 
       if (response.ok) {
         const data = await response.text()
@@ -37,8 +34,6 @@ class PredictiveSearch extends HTMLElement {
 
         this.results.innerHTML = resultsMarkup
 
-        this.emptyContainer.setAttribute('hidden', 'hidden')
-        this.cartUpsells.setAttribute('hidden', 'hidden')
         this.input.setAttribute('aria-expanded', 'true')
         this.status.textContent = this.querySelector('#predictive-search-results').dataset.resultsText
 
@@ -50,8 +45,6 @@ class PredictiveSearch extends HTMLElement {
         // TODO: Handle errors
       }
     } else {
-      this.emptyContainer.removeAttribute('hidden')
-      this.cartUpsells.removeAttribute('hidden')
       this.results.innerHTML = ''
       this.input.setAttribute('aria-expanded', 'false')
       this.input.removeAttribute('aria-activedescendant')

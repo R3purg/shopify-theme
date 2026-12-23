@@ -383,30 +383,6 @@
         "columns_desktop": "4",
         "image_ratio": "ratio-4x3"
       }
-    },
-    "newsletter_txbx9j": {
-      "type": "newsletter",
-      "name": "Newsletter",
-      "settings": {
-        "bg_color": "bg-secondary",
-        "bg_opacity": 100,
-        "bg_gradient": "",
-        "text_color": "text-white",
-        "border_top_width": 0,
-        "border_bottom_width": 0,
-        "border_color": "border-body",
-        "border_opacity": 100,
-        "container_max_width": "600",
-        "header_title": "Jos Pyné",
-        "header_title_font_size": "h3",
-        "header_description": "<p>Join our list for new colorways, restocks, and studio notes!<\/p>",
-        "header_description_font_size": "fs-md",
-        "btn_color": "btn-primary",
-        "btn_size": "",
-        "notice": "<p>By signing up for email, you agree to our <a href=\"\/policies\/terms-of-service\">Terms of Service<\/a> and <a href=\"\/policies\/privacy-policy\">Privacy Policy<\/a>.<\/p>",
-        "pt": 11,
-        "pb": 11
-      }
     }
   },
   "order": [
@@ -418,7 +394,6 @@
     "featured_products_nXJKQn",
     "media_with_text_jjxyFn",
     "richtext_4miPYL",
-    "shop_the_look_jos_pyne",
-    "newsletter_txbx9j"
+    "shop_the_look_jos_pyne"
   ]
 }

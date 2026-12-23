@@ -13,9 +13,9 @@
         {% endfor %}
       </ul>
     {%- endif -%}
-    <p class="cart-subtotal fs-5 mb-4" role="status">
-      <span class="opacity-70 me-2">
-        {{ 'cart.subtotal' | t }}: 
+    <p class="cart-subtotal mb-4" role="status">
+      <span>
+        {{ 'cart.subtotal' | t }}
       </span>
       <span>
         {% if cart.items_subtotal_price > cart.total_price %}
@@ -23,18 +23,15 @@
             {{ cart.items_subtotal_price | money }}
           </s>
         {% endif %}
-        <b>
-          {{ cart.total_price | money }}
-        </b>
+        {{ cart.total_price | money }}
       </span>
     </p>
     {% form 'cart', cart %}
       <button 
-        class="btn btn-checkout btn-primary btn-lg" 
+        class="btn btn-checkout btn-primary" 
         name="checkout" 
         type="submit"
         onclick="this.classList.add('loading')">
-        {% render 'svg-icons', icon: 'lock', size: 18, class: 'me-4' %}
         {{ 'cart.checkout' | t }}
       </button>
     {% endform %}

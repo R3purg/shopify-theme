@@ -25,13 +25,11 @@
     {% endunless %}
   {% when 'menu' %}
     <ul 
-      class="nav flex-column mb-0" 
-      aria-label="{{ block.settings.title }}">
+      class="footer-links list-unstyled" 
+      aria-label="{{ block.settings.title | escape }}">
       {% for link in linklists[block.settings.menu].links %}
-        <li class="nav-item">
-          <a 
-            class="nav-link px-0 px-desktop-3 py-3 py-desktop-2" 
-            href="{{ link.url }}">
+        <li>
+          <a href="{{ link.url }}">
             {{ link.title }}
           </a>
         </li>

@@ -6,18 +6,11 @@
         "slide_Q4UPQq": {
           "type": "slide",
           "settings": {
-            "img_mobile": "shopify:\/\/shop_images\/792705241_17965934238169020_4618502887653619332_n.jpg",
-            "img_desktop": "shopify:\/\/shop_images\/792705241_17965934238169020_4618502887653619332_n.jpg",
-            "overlay_color": "#000000",
-            "overlay_opacity": 70,
-            "overlay_blur": 0,
-            "subtitle": "Autumn \/ Winter Collection",
-            "title": "Wrapped in handmade warmth",
-            "description": "<p>Chunky merino sweaters and cardigans, knit one stitch at a time by hand - no two exactly alike.<\/p>",
-            "btn_primary_text": "Shop New Arrivals",
-            "btn_primary_url": "shopify:\/\/collections\/all",
-            "btn_secondary_text": "Explore Collection",
-            "btn_secondary_url": "shopify:\/\/collections\/latest"
+            "img_mobile": "shopify:\/\/shop_images\/728152462_17955885114169020_313990409418176244_n.webp",
+            "img_desktop": "shopify:\/\/shop_images\/728152462_17955885114169020_313990409418176244_n.webp",
+            "overlay_color": "#140C0A",
+            "overlay_opacity": 72,
+            "overlay_blur": 0
           }
         },
         "slide_TddqxQ": {
@@ -25,22 +18,26 @@
           "settings": {
             "img_mobile": "shopify:\/\/shop_images\/766194224_17962253505169020_4798662981836574618_n.webp",
             "img_desktop": "shopify:\/\/shop_images\/766194224_17962253505169020_4798662981836574618_n.webp",
-            "overlay_color": "#000000",
-            "overlay_opacity": 70,
-            "overlay_blur": 0,
-            "subtitle": "Made in Small Batches",
-            "title": "Slow fashion, tied by hand",
-            "description": "<p>Thoughtfully made knits for the seasons and years ahead.<\/p>",
-            "btn_primary_text": "Shop Knitwear",
-            "btn_primary_url": "",
-            "btn_secondary_text": "Secondary button",
-            "btn_secondary_url": ""
+            "overlay_color": "#140C0A",
+            "overlay_opacity": 72,
+            "overlay_blur": 0
+          }
+        },
+        "slide_third": {
+          "type": "slide",
+          "settings": {
+            "img_mobile": "shopify:\/\/shop_images\/753550878_17959408326169020_1941066353556157388_n.jpg",
+            "img_desktop": "shopify:\/\/shop_images\/753550878_17959408326169020_1941066353556157388_n.jpg",
+            "overlay_color": "#140C0A",
+            "overlay_opacity": 72,
+            "overlay_blur": 0
           }
         }
       },
       "block_order": [
         "slide_Q4UPQq",
-        "slide_TddqxQ"
+        "slide_TddqxQ",
+        "slide_third"
       ],
       "settings": {
         "bg_color": "bg-body",
@@ -52,9 +49,9 @@
         "border_color": "border-body",
         "border_opacity": 100,
         "carousel_controls": false,
-        "carousel_indicators": false,
+        "carousel_indicators": true,
         "carousel_transition": "slide carousel-fade",
-        "carousel_transition_duration": 750,
+        "carousel_transition_duration": 1100,
         "carousel_autoplay": 5,
         "carousel_effect": "carousel-zoom-in",
         "zoom_duration": 6,
@@ -64,12 +61,12 @@
         "media_full": true,
         "subtitle": "Autumn \/ Winter Collection",
         "title": "Wrapped in handmade warmth",
-        "description": "<p>Chunky merino sweaters and cardigans, knit one stitch at a time by hand - no two exactly alike.<\/p>",
+        "description": "<p>Chunky merino sweaters and cardigans, knit one stitch at a time by hand — no two exactly alike.<\/p>",
         "btn_primary_text": "Shop New Arrivals",
-        "btn_primary_url": "shopify:\/\/collections\/all",
+        "btn_primary_url": "shopify:\/\/collections\/new-arrivals",
         "btn_secondary_text": "Explore Collection",
-        "btn_secondary_url": "shopify:\/\/collections\/latest",
-        "caption_max_width": "620",
+        "btn_secondary_url": "shopify:\/\/collections\/all",
+        "caption_max_width": "640",
         "caption_position": "carousel-caption-bottom",
         "subtitle_font_size": "fs-md",
         "title_font_size": "h1",
@@ -87,33 +84,29 @@
         "shipping": {
           "type": "proposition",
           "settings": {
-            "icon": "truck",
-            "text": "Free shipping over $150",
-            "link": ""
+            "icon": "check-circle",
+            "text": "Free shipping over $150"
           }
         },
         "returns": {
           "type": "proposition",
           "settings": {
-            "icon": "recently-viewed",
-            "text": "Easy 30-day returns",
-            "link": ""
+            "icon": "check-circle",
+            "text": "Easy 14-day returns"
           }
         },
         "wool": {
           "type": "proposition",
           "settings": {
-            "icon": "heart",
-            "text": "Premium merino wool",
-            "link": ""
+            "icon": "check-circle",
+            "text": "Premium merino wool"
           }
         },
         "craft": {
           "type": "proposition",
           "settings": {
             "icon": "check-circle",
-            "text": "Hand-knit in small batches",
-            "link": ""
+            "text": "Hand-knit in small batches"
           }
         }
       },
@@ -124,41 +117,92 @@
         "craft"
       ],
       "settings": {
+        "style": "icons",
         "background": "value-propositions-surface",
         "show_border": true
       }
     },
-    "richtext_abFA3P": {
-      "type": "richtext",
+    "stats_jos_pyne": {
+      "type": "value-propositions",
+      "disabled": true,
+      "blocks": {
+        "rating": {
+          "type": "proposition",
+          "settings": {
+            "value": "4.9 ★",
+            "text": "2,400+ reviews"
+          }
+        },
+        "pieces": {
+          "type": "proposition",
+          "settings": {
+            "value": "11,000+",
+            "text": "pieces hand-knit"
+          }
+        },
+        "years": {
+          "type": "proposition",
+          "settings": {
+            "value": "6 yrs",
+            "text": "of small-batch craft"
+          }
+        },
+        "returns": {
+          "type": "proposition",
+          "settings": {
+            "value": "14-day",
+            "text": "easy returns"
+          }
+        }
+      },
+      "block_order": [
+        "rating",
+        "pieces",
+        "years",
+        "returns"
+      ],
       "settings": {
-        "bg_color": "bg-primary",
-        "bg_opacity": 5,
-        "bg_gradient": "",
-        "text_color": "text-body",
-        "border_top_width": 1,
-        "border_bottom_width": 1,
-        "border_color": "border-primary",
-        "border_opacity": 100,
-        "container_max_width": "900",
-        "text_align": "text-center",
-        "title": "Shop  by collection",
-        "title_font_size": "h2",
-        "description": "",
-        "description_font_size": "fs-md",
-        "btn_primary_text": "",
-        "btn_primary_url": "",
-        "btn_primary_color": "btn-primary",
-        "btn_secondary_text": "",
-        "btn_secondary_url": "",
-        "btn_secondary_color": "btn-secondary",
-        "pt": 12,
-        "pb": 12
+        "style": "stats",
+        "background": "value-propositions-body",
+        "show_border": false
       }
     },
     "featured_collections_3Qt3Cg": {
       "type": "featured-collections",
-      "name": "Featured collections",
+      "blocks": {
+        "cardigans": {
+          "type": "collection",
+          "settings": {
+            "collection": "cardigans",
+            "img": "shopify:\/\/shop_images\/753550878_17959408326169020_1941066353556157388_n.jpg",
+            "title": "Cardigans",
+            "subtitle": "Oversized & chunky"
+          }
+        },
+        "sweaters": {
+          "type": "collection",
+          "settings": {
+            "collection": "sweaters",
+            "img": "shopify:\/\/shop_images\/729661351_17956508514169020_8912669097023015484_n.jpg",
+            "title": "Sweaters"
+          }
+        },
+        "new_arrivals": {
+          "type": "collection",
+          "settings": {
+            "collection": "new-arrivals",
+            "img": "shopify:\/\/shop_images\/791245685_17965934253169020_9154528004823924947_n.jpg",
+            "title": "New Arrivals"
+          }
+        }
+      },
+      "block_order": [
+        "cardigans",
+        "sweaters",
+        "new_arrivals"
+      ],
       "settings": {
+        "layout": "editorial",
         "bg_color": "bg-body",
         "bg_opacity": 100,
         "bg_gradient": "",
@@ -168,91 +212,34 @@
         "border_color": "border-body",
         "border_opacity": 100,
         "container_max_width": "",
-        "header_title": "",
+        "header_title": "Shop by collection",
         "header_title_font_size": "h2",
-        "header_description": "",
-        "header_description_font_size": "fs-md",
-        "slider_speed": 300,
-        "slider_navigation": true,
-        "slider_pagination": true,
-        "slider_pagination_type": "bullets",
-        "slider_scrollbar": false,
-        "slider_partial_slides_mobile": false,
-        "slider_autoplay": 4,
-        "collection_card_text_align": "text-center",
-        "collection_card_img_orientation": "ratio-4x3",
-        "collection_card_img_border": "img-thumbnail",
-        "collection_card_show_title": true,
-        "collection_card_title_font_size": "fs-lg",
-        "collection_card_title_position": "collection-card-title-bottom",
-        "collection_card_show_product_count": true,
-        "breakpoint_mobile": 1,
-        "breakpoint_tablet": 2,
-        "breakpoint_desktop": 4,
-        "pt": 10,
-        "pb": 10
-      }
-    },
-    "richtext_EedwX9": {
-      "type": "richtext",
-      "settings": {
-        "bg_color": "bg-primary",
-        "bg_opacity": 5,
-        "bg_gradient": "",
-        "text_color": "text-body",
-        "border_top_width": 1,
-        "border_bottom_width": 1,
-        "border_color": "border-primary",
-        "border_opacity": 100,
-        "container_max_width": "900",
-        "text_align": "text-center",
-        "title": "Best sellers",
-        "title_font_size": "h3",
-        "description": "",
-        "description_font_size": "fs-md",
-        "btn_primary_text": "",
-        "btn_primary_url": "",
-        "btn_primary_color": "btn-primary",
-        "btn_secondary_text": "",
-        "btn_secondary_url": "",
-        "btn_secondary_color": "btn-secondary",
-        "pt": 12,
-        "pb": 12
+        "header_link_label": "View all",
+        "header_link": "shopify:\/\/collections\/all",
+        "header_description": ""
       }
     },
     "featured_products_nXJKQn": {
       "type": "featured-products",
       "settings": {
+        "layout": "scroller",
         "bg_color": "bg-body",
         "bg_opacity": 100,
         "bg_gradient": "",
         "text_color": "text-body",
         "border_top_width": 0,
         "border_bottom_width": 0,
-        "border_color": "border-primary",
+        "border_color": "border-body",
         "border_opacity": 100,
         "container_max_width": "",
         "products": [],
-        "collection": "latest",
+        "collection": "all",
         "limit": 8,
-        "recommended_mode": true,
+        "recommended_mode": false,
         "recommended_mode_intent": "related",
-        "header_title": "",
-        "header_title_font_size": "h3",
-        "header_description": "",
-        "header_description_font_size": "fs-md",
-        "slider_speed": 300,
-        "slider_navigation": true,
-        "slider_pagination": true,
-        "slider_pagination_type": "bullets",
-        "slider_scrollbar": true,
-        "slider_partial_slides_mobile": false,
-        "slider_autoplay": 0,
-        "breakpoint_mobile": 1,
-        "breakpoint_tablet": 2,
-        "breakpoint_desktop": 4,
-        "pt": 10,
-        "pb": 11
+        "header_title": "Best sellers",
+        "header_title_font_size": "h2",
+        "header_description": ""
       }
     },
     "media_with_text_jjxyFn": {
@@ -261,139 +248,102 @@
         "row_L8YKJy": {
           "type": "row",
           "settings": {
-            "bg_color": "bg-body",
-            "bg_opacity": 100,
+            "editorial": true,
+            "bg_color": "bg-white",
+            "bg_opacity": 50,
             "bg_gradient": "",
             "text_color": "text-body",
-            "border_top_width": 0,
-            "border_bottom_width": 0,
+            "border_top_width": 1,
+            "border_bottom_width": 1,
             "border_color": "border-body",
-            "border_opacity": 100,
+            "border_opacity": 8,
             "media_align_desktop": "",
-            "media_border": "img-thumbnail",
+            "media_border": "",
             "img": "shopify:\/\/shop_images\/727158746_17955388005169020_1396144830082922304_n.jpg",
-            "img_orientation": "adapt",
-            "video_ratio": "adapt",
-            "video_autoplay": true,
-            "video_loop": true,
-            "video_muted": true,
-            "video_controls": true,
-            "external_video": "",
-            "text_align_mobile": "text-center",
+            "text_align_mobile": "text-start",
             "text_align_desktop": "text-desktop-start",
-            "subtitle": "OUR STORY",
+            "subtitle": "Our Story",
             "title": "Every stitch, made by hand",
             "title_font_size": "h2",
             "description": "<p>Jos Pyné began with a single pair of needles and a love for oversized, huggable knits. Today, every sweater and cardigan is still hand-knit in small batches from thick merino wool — slow, deliberate, and made to be worn for years, not seasons.<\/p><p>No factories, no rush. Just wool, hands, and time.<\/p>",
             "description_font_size": "fs-md",
-            "btn_primary_text": "Read our full story →",
-            "btn_primary_url": "shopify:\/\/blogs\/news",
-            "btn_primary_color": "btn-primary",
-            "btn_secondary_text": "",
-            "btn_secondary_url": "",
-            "btn_secondary_color": "btn-secondary",
-            "pt": 5,
-            "pb": 5
+            "btn_primary_text": "Read our full story",
+            "btn_primary_url": "shopify:\/\/pages\/about",
+            "btn_secondary_text": ""
           }
         }
       },
       "block_order": [
         "row_L8YKJy"
       ],
-      "name": "Media with text",
       "settings": {
-        "container_max_width": ""
-      }
-    },
-    "richtext_4miPYL": {
-      "type": "richtext",
-      "settings": {
-        "bg_color": "bg-body",
-        "bg_opacity": 5,
-        "bg_gradient": "",
-        "text_color": "text-body",
-        "border_top_width": 1,
-        "border_bottom_width": 0,
-        "border_color": "border-primary",
-        "border_opacity": 100,
-        "container_max_width": "900",
-        "text_align": "text-center",
-        "title": "Shop the look, @jos.pyne",
-        "title_font_size": "h3",
-        "description": "<p>Follow along on Instagram<\/p>",
-        "description_font_size": "fs-md",
-        "btn_primary_text": "",
-        "btn_primary_url": "",
-        "btn_primary_color": "btn-primary",
-        "btn_secondary_text": "",
-        "btn_secondary_url": "",
-        "btn_secondary_color": "btn-secondary",
-        "pt": 12,
-        "pb": 6
+        "container_max_width": "1344"
       }
     },
     "shop_the_look_jos_pyne": {
       "type": "shop-the-look",
       "blocks": {
-        "look_rTKKqw": {
-          "type": "look",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/765854858_17962253514169020_7023738207487192987_n.webp",
-            "product": "",
-            "caption": "",
-            "instagram_url": ""
-          }
-        },
-        "look_RbKMmA": {
-          "type": "look",
-          "settings": {
-            "image": "shopify:\/\/shop_images\/747613214_17959408347169020_1023993510549243166_n.jpg",
-            "product": "",
-            "caption": "",
-            "instagram_url": ""
-          }
-        },
         "look_one": {
           "type": "look",
           "settings": {
-            "image": "shopify:\/\/shop_images\/792705241_17965934238169020_4618502887653619332_n.jpg",
-            "product": "",
-            "caption": "Hand-knit layers",
-            "instagram_url": ""
+            "image": "shopify:\/\/shop_images\/743730300_17958012087169020_8551913793809942866_n.jpg"
+          }
+        },
+        "look_two": {
+          "type": "look",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/766194224_17962253505169020_4798662981836574618_n.webp"
           }
         },
         "look_three": {
           "type": "look",
           "settings": {
-            "image": "shopify:\/\/shop_images\/727158746_17955388005169020_1396144830082922304_n.jpg",
-            "product": "",
-            "caption": "A closer look",
-            "instagram_url": ""
+            "image": "shopify:\/\/shop_images\/733359984_17955885123169020_4467726803475815111_n.webp"
+          }
+        },
+        "look_four": {
+          "type": "look",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/770976224_17962650447169020_1109427149694192557_n.jpg"
+          }
+        },
+        "look_five": {
+          "type": "look",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/747613214_17959408347169020_1023993510549243166_n.jpg"
+          }
+        },
+        "look_six": {
+          "type": "look",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/729674397_17955885090169020_7363094756999777787_n.webp"
           }
         }
       },
       "block_order": [
-        "look_rTKKqw",
-        "look_RbKMmA",
         "look_one",
-        "look_three"
+        "look_two",
+        "look_three",
+        "look_four",
+        "look_five",
+        "look_six"
       ],
       "settings": {
-        "container_max_width": "",
-        "columns_desktop": "4",
-        "image_ratio": "ratio-4x3"
+        "title": "Shop the look, @jos.pyne",
+        "title_font_size": "h2",
+        "link_label": "Follow along on Instagram",
+        "link_url": "https:\/\/www.instagram.com\/jos.pyne\/",
+        "container_max_width": ""
       }
     }
   },
   "order": [
     "hero_carousel_CmDneU",
     "value_propositions_jos_pyne",
-    "richtext_abFA3P",
+    "stats_jos_pyne",
     "featured_collections_3Qt3Cg",
-    "richtext_EedwX9",
     "featured_products_nXJKQn",
     "media_with_text_jjxyFn",
-    "richtext_4miPYL",
     "shop_the_look_jos_pyne"
   ]
 }

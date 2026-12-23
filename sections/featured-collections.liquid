@@ -12,6 +12,69 @@
   {% endfor %}
 {% endcapture %}
 
+{% if section.settings.layout == 'editorial' %}
+
+<section
+  id="featured-collections-{{ section.id }}"
+  class="
+    collection-tiles
+    {{ section.settings.bg_color }}
+    {{ section.settings.bg_gradient }}
+    {{ section.settings.text_color }}
+    {{ section.settings.border_top_width | prepend: 'border-top-' }}
+    {{ section.settings.border_bottom_width | prepend: 'border-bottom-' }}
+    {{ section.settings.border_color }}
+  "
+  style="
+    --bs-bg-opacity: {{ section.settings.bg_opacity | append: '%' }};
+    --bs-border-opacity: {{ section.settings.border_opacity | append: '%' }};
+  ">
+  <div
+    class="container"
+    style="max-width: {{ section.settings.container_max_width | append: 'px' }};">
+    <div class="section-heading">
+      <h2 class="title mb-0 {{ section.settings.header_title_font_size }}">{{ section.settings.header_title }}</h2>
+      {% if section.settings.header_link_label != blank %}
+        <a class="section-heading__link" href="{{ section.settings.header_link | default: routes.collections_url }}">
+          {{ section.settings.header_link_label }} &rarr;
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="collection-tiles__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign tile_collection = block.settings.collection
+          assign tile_image = block.settings.img | default: tile_collection.image
+          assign tile_title = block.settings.title | default: tile_collection.title
+        %}
+        <a
+          class="collection-tile"
+          href="{{ tile_collection.url | default: routes.all_products_collection_url }}"
+          {{ block.shopify_attributes }}>
+          {% if tile_image %}
+            {{
+              tile_image
+              | image_url: width: 1440
+              | image_tag: class: 'collection-tile__img', widths: '360, 720, 1080, 1440', sizes: '(min-width: 860px) 50vw, 100vw', loading: 'lazy', alt: tile_title
+            }}
+          {% else %}
+            {{ 'collection-1' | placeholder_svg_tag: 'collection-tile__img' }}
+          {% endif %}
+          <span class="collection-tile__caption">
+            <span class="collection-tile__title">{{ tile_title }}</span>
+            {% if block.settings.subtitle != blank %}
+              <span class="collection-tile__subtitle">{{ block.settings.subtitle }}</span>
+            {% endif %}
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% else %}
+
 <swiper-slider
   id="featured-collections-{{ section.id }}" 
   class="
@@ -66,6 +129,8 @@
     </div>
   </div>
 </swiper-slider>
+
+{% endif %}
 
 {% schema %}
 {
@@ -171,6 +236,28 @@
     {
       "type": "header",
       "content": "Header"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "slider",
+      "options": [
+        { "value": "slider", "label": "Slider" },
+        { "value": "editorial", "label": "Editorial grid (first tile wide)" }
+      ],
+      "info": "The editorial grid ignores the slider, card, breakpoint and spacing settings."
+    },
+    {
+      "type": "text",
+      "id": "header_link_label",
+      "label": "Header link label",
+      "info": "Editorial grid only"
+    },
+    {
+      "type": "url",
+      "id": "header_link",
+      "label": "Header link"
     },
     {
       "type": "text",
@@ -425,6 +512,12 @@
           "id": "title",
           "label": "Title",
           "info": "Optional - Leave empty to use the default collection title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "info": "Editorial grid only"
         }
       ]
     }

@@ -1,6 +1,6 @@
 <section
   id="value-propositions-{{ section.id }}"
-  class="value-propositions {{ section.settings.background }}"
+  class="value-propositions value-propositions--{{ section.settings.style }} {{ section.settings.background }}"
   style="--value-propositions-border: {% if section.settings.show_border %}1px{% else %}0{% endif %};">
   <div class="container">
     <div class="value-propositions-grid" role="list">
@@ -10,8 +10,12 @@
         {% else %}
           <div class="value-proposition" role="listitem" {{ block.shopify_attributes }}>
         {% endif %}
-            {% render 'svg-icons', icon: block.settings.icon, size: 18, stroke_width: 2, class: 'value-proposition-icon' %}
-            <span>{{ block.settings.text }}</span>
+            {% if section.settings.style == 'stats' %}
+              <span class="value-proposition-value">{{ block.settings.value }}</span>
+            {% else %}
+              {% render 'svg-icons', icon: block.settings.icon, size: 17, stroke_width: 2, class: 'value-proposition-icon' %}
+            {% endif %}
+            <span class="value-proposition-text">{{ block.settings.text }}</span>
         {% if block.settings.link != blank %}
           </a>
         {% else %}
@@ -28,6 +32,16 @@
   "tag": "section",
   "max_blocks": 4,
   "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "default": "icons",
+      "options": [
+        { "value": "icons", "label": "Icon and text" },
+        { "value": "stats", "label": "Large figure and caption" }
+      ]
+    },
     {
       "type": "select",
       "id": "background",
@@ -65,6 +79,12 @@
         },
         {
           "type": "text",
+          "id": "value",
+          "label": "Figure",
+          "info": "Shown in the \"Large figure and caption\" style"
+        },
+        {
+          "type": "text",
           "id": "text",
           "label": "Text",
           "default": "Free shipping over $150"
@@ -82,7 +102,7 @@
       "name": "Value propositions",
       "blocks": [
         { "type": "proposition" },
-        { "type": "proposition", "settings": { "icon": "recently-viewed", "text": "Easy 30-day returns" } },
+        { "type": "proposition", "settings": { "icon": "recently-viewed", "text": "Easy 14-day returns" } },
         { "type": "proposition", "settings": { "icon": "heart", "text": "Premium merino wool" } },
         { "type": "proposition", "settings": { "icon": "check-circle", "text": "Hand-knit in small batches" } }
       ]

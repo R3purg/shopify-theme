@@ -1,49 +1,192 @@
 {% comment %}
-  Renders a product card within a product list. Usually within a collection template or the Product list section
+  Product card used by product grids and carousels.
+  https://shopify.dev/docs/api/liquid/objects/product
 
   Accepts:
-  - product: {object} The product object - https://shopify.dev/docs/api/liquid/objects/product
+  - product: {object} The product object
+  - style: {string} (Optional) 'overlay' puts Quick Add and stars on the card (home carousel).
+    The default shows a second image on hover, size chips, color dots and a button below.
 
   Usage:
-  {% render 'product-card' product: product  %}
+  {% render 'product-card', product: product, style: 'overlay' %}
 {% endcomment %}
 
-<div class="product-card {{ settings.product_card_text_align }}">
-  <a 
-    href="{{ product.url | within: collection }}" 
-    class="product-card-link">
-    <div class="product-card-img-wrapper mb-4">      
+{% liquid
+  assign overlay = false
+  if style == 'overlay'
+    assign overlay = true
+  endif
+
+  assign color_names = settings.product_card_color_swatches | downcase | split: ','
+  assign size_position = 0
+  assign color_position = 0
+  assign quick_by_size = true
+
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'size'
+      assign size_position = option.position
+    elsif option.values.size > 1
+      # A size alone does not identify the variant, so the shopper has to choose on the product page.
+      assign quick_by_size = false
+    endif
+    for color_name in color_names
+      assign trimmed_name = color_name | strip
+      if option_name == trimmed_name
+        assign color_position = option.position
+      endif
+    endfor
+  endfor
+
+  if size_position == 0
+    assign quick_by_size = false
+  endif
+%}
+
+{% capture size_buttons %}
+  {% if quick_by_size %}
+    {% assign size_key = 'option' | append: size_position %}
+    {% for option in product.options_with_values %}
+      {% if option.position == size_position %}
+        {% for value in option.values %}
+          {% liquid
+            assign size_name = value | append: ''
+            assign variant = product.variants | where: size_key, size_name | where: 'available' | first
+          %}
+          <button
+            class="product-card__size"
+            type="submit"
+            name="id"
+            value="{{ variant.id }}"
+            aria-label="{{ 'product.add_size' | t: size: size_name | escape }}"
+            {% unless variant %}disabled{% endunless %}>
+            {{ size_name }}
+          </button>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+
+{% capture quick_add %}
+  {% if product.available == false %}
+    <button class="product-card__add" type="button" disabled>{{ 'product.sold_out' | t }}</button>
+  {% elsif product.has_only_default_variant %}
+    <button
+      class="product-card__add"
+      type="submit"
+      name="id"
+      value="{{ product.selected_or_first_available_variant.id }}"
+      aria-live="polite">
+      {{- 'product.quick_add' | t -}}
+    </button>
+  {% elsif quick_by_size %}
+    {% if overlay %}
+      <details class="product-card__picker">
+        <summary class="product-card__add" aria-live="polite">{{ 'product.quick_add' | t }}</summary>
+        <div class="product-card__sizes">{{ size_buttons }}</div>
+      </details>
+    {% else %}
+      <button class="product-card__add" type="button" data-pick-size aria-live="polite">
+        {{- 'product.quick_add' | t -}}
+      </button>
+    {% endif %}
+  {% else %}
+    <a class="product-card__add" href="{{ product.url | within: collection }}">{{ 'product.choose_options' | t }}</a>
+  {% endif %}
+{% endcapture %}
+
+<quick-add
+  class="product-card product-card--{% if overlay %}overlay{% else %}stacked{% endif %}"
+  data-added-label="{{ 'product.added' | t }}">
+  {% form 'product', product, class: 'product-card__form' %}
+    <div class="product-card__media">
+      <a href="{{ product.url | within: collection }}" tabindex="-1" aria-hidden="true">
+        {% if product.featured_image %}
+          {{
+            product.featured_image
+            | image_url: width: 720
+            | image_tag: class: 'product-card__img', widths: '240, 360, 480, 720', sizes: '(min-width: 860px) 320px, 70vw', loading: 'lazy'
+          }}
+          {% if overlay == false and product.images[1] %}
+            {{
+              product.images[1]
+              | image_url: width: 720
+              | image_tag: class: 'product-card__img product-card__img--alt', widths: '240, 360, 480, 720', sizes: '(min-width: 860px) 320px, 70vw', loading: 'lazy', alt: ''
+            }}
+          {% endif %}
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'product-card__img' }}
+        {% endif %}
+      </a>
+
       {% if product.available == false %}
-        <span class="product-sold-out-badge badge"
-          {% if current_variant.available %}hidden{% endif %}>
-          {{ 'product.sold_out' | t }}
-        </span>  
+        <span class="product-card__badge">{{ 'product.sold_out' | t }}</span>
       {% elsif product.compare_at_price > product.price %}
-        <span 
-          class="product-sale-badge badge"
-          data-discount-type="{{ settings.product_card_badge_discount_type }}"> 
-          {% if product.compare_at_price > 0 %}
-            {% if settings.product_card_badge_discount_type == 'percentage' %} 
-              <span class="visually-hidden">
-                {{ 'product.save' | t }} 
-              </span>
-              {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round | prepend: '-' | append: '%' }}
-            {% else %}
-              {{ 'product.save' | t }} 
-              {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}
-            {% endif %}
+        <span class="product-card__badge product-card__badge--sale">
+          {% if settings.product_card_badge_discount_type == 'percentage' %}
+            {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round | prepend: '-' | append: '%' }}
+          {% else %}
+            {{ 'product.save' | t }}
+            {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}
           {% endif %}
         </span>
+      {% elsif overlay == false %}
+        {% if product.tags contains 'new' or product.tags contains 'New' %}
+          <span class="product-card__badge">{{ 'product.new' | t }}</span>
+        {% endif %}
       {% endif %}
-      {% render 'image-url', img: product.featured_image, orientation: settings.product_card_img_orientation, class: settings.product_card_img_border %}
+
+      {% if settings.product_card_show_atc_form %}
+        {% if overlay %}
+          <div class="product-card__quick">{{ quick_add }}</div>
+        {% elsif quick_by_size %}
+          <div class="product-card__sizes">{{ size_buttons }}</div>
+        {% endif %}
+      {% endif %}
     </div>
-    <h3 class="product-card-title product-title {{ settings.product_card_title_font_size }}">
-      {{ product.title }}
-    </h3>
-    {% render 'product-rating-badge', product: product %}
-    {% render 'product-card-price', product: product %}
-  </a>
-  {% if settings.product_card_show_atc_form %}
-    {% render 'product-card-form', product: product %}
-  {% endif %}
-</div>
+
+    <div class="product-card__info">
+      <div>
+        <h3 class="product-card-title product-title">
+          <a href="{{ product.url | within: collection }}">{{ product.title }}</a>
+        </h3>
+        {% if overlay %}
+          {% liquid
+            assign rating = product.metafields.reviews.rating.value
+            assign rating_count = product.metafields.reviews.rating_count.value
+          %}
+          {% if rating and rating_count > 0 %}
+            {% assign stars = rating.rating | round %}
+            <p class="product-card__rating">
+              <span aria-hidden="true">{% for star in (1..5) %}{% if star <= stars %}★{% else %}☆{% endif %}{% endfor %}</span>
+              <span class="visually-hidden">{{ 'product.rating' | t: rating: rating.rating }}</span>
+              ({{ rating_count }})
+            </p>
+          {% else %}
+            {% render 'product-rating-badge', product: product %}
+          {% endif %}
+        {% elsif color_position > 0 %}
+          {% for option in product.options_with_values %}
+            {% if option.position == color_position %}
+              <ul class="product-card__colors list-unstyled">
+                {% for value in option.values %}
+                  {% if value.swatch.color %}
+                    <li style="background: rgb({{ value.swatch.color.rgb }})">
+                      <span class="visually-hidden">{{ value }}</span>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+      {% render 'product-card-price', product: product %}
+    </div>
+
+    {% if settings.product_card_show_atc_form and overlay == false %}
+      {{ quick_add }}
+    {% endif %}
+  {% endform %}
+</quick-add>

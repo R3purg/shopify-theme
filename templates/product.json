@@ -221,7 +221,8 @@
     "8b8acb35-e69e-4471-a6cb-d0a09485fb41": {
       "type": "featured-products",
       "settings": {
-        "bg_color": "bg-body text-body",
+        "layout": "grid",
+        "bg_color": "bg-body",
         "bg_opacity": 100,
         "bg_gradient": "",
         "text_color": "text-body",
@@ -232,25 +233,13 @@
         "container_max_width": "",
         "products": [],
         "collection": "",
-        "limit": 8,
+        "limit": 4,
         "recommended_mode": true,
         "recommended_mode_intent": "related",
-        "header_title": "Recommended Products",
-        "header_title_font_size": "h3",
-        "header_description": "<p>Add on optional description for this section<\/p>",
-        "header_description_font_size": "fs-md",
-        "slider_speed": 300,
-        "slider_navigation": true,
-        "slider_pagination": true,
-        "slider_pagination_type": "bullets",
-        "slider_scrollbar": true,
-        "slider_partial_slides_mobile": true,
-        "slider_autoplay": 0,
-        "breakpoint_mobile": 1,
-        "breakpoint_tablet": 2,
-        "breakpoint_desktop": 4,
-        "pt": 2,
-        "pb": 11
+        "header_title": "Pairs well with",
+        "header_title_font_size": "h2",
+        "header_description": "",
+        "header_description_font_size": "fs-md"
       }
     },
     "20426219-2b04-4ec4-9f23-1ed81a76c181": {

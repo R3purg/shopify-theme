@@ -12,8 +12,12 @@
         {{ block.settings.border_top_width | prepend: 'border-top-' }}
         {{ block.settings.border_bottom_width | prepend: 'border-bottom-' }}
         {{ block.settings.border_color }}
-        {{ block.settings.pb | prepend: 'pb-' }} 
-        {{ block.settings.pt | prepend: 'pt-' }}
+        {% if block.settings.editorial %}
+          media-with-text--editorial
+        {% else %}
+          {{ block.settings.pb | prepend: 'pb-' }}
+          {{ block.settings.pt | prepend: 'pt-' }}
+        {% endif %}
       "
       style="
         --bs-bg-opacity: {{ block.settings.bg_opacity | append: '%' }};
@@ -23,8 +27,8 @@
       <div 
         class="container" 
         style="max-width: {{ section.settings.container_max_width | append: 'px' }};">
-        <div class="row align-items-desktop-center {{ block.settings.media_align_desktop }}">
-          <div class="col-desktop-9 mb-6 mb-desktop-0">
+        <div class="row {% if block.settings.editorial %}align-items-tablet-center{% else %}align-items-desktop-center{% endif %} {{ block.settings.media_align_desktop }}">
+          <div class="{% if block.settings.editorial %}col-tablet-9{% else %}col-desktop-9{% endif %} mb-6 mb-desktop-0">
             {% if block.settings.external_video != blank %}
               {% liquid 
                 if block.settings.external_video.type == 'youtube'
@@ -56,13 +60,19 @@
                     loading: 'lazy'
                 -}}
               </div>
+            {% elsif block.settings.img != blank and block.settings.editorial %}
+              {{
+                block.settings.img
+                | image_url: width: 1200
+                | image_tag: class: 'media-with-text__img', widths: '360, 600, 900, 1200', sizes: '(min-width: 600px) 50vw, 100vw', loading: 'lazy'
+              }}
             {% elsif block.settings.img != blank %}
               {% render 'image-url', img: block.settings.img, size: 900, orientation: block.settings.img_orientation, class: block.settings.media_border %}
             {% else %}
               {{ 'image' | placeholder_svg_tag: 'img-thumbnail' }}
             {% endif %}
           </div>
-          <div class="col-desktop-9 mb-4 mb-desktop-0">
+          <div class="{% if block.settings.editorial %}col-tablet-9{% else %}col-desktop-9{% endif %} mb-4 mb-desktop-0">
             <div class="{{ block.settings.text_align_mobile }} {{ block.settings.text_align_desktop }}">
               {% unless block.settings.subtitle == blank %}
                 <div class="subtitle mb-2">
@@ -79,7 +89,11 @@
                   {{ block.settings.description }}
                 </div>
               {% endunless %}
-              {% unless block.settings.btn_primary_text == blank %}
+              {% if block.settings.editorial and block.settings.btn_primary_text != blank %}
+                <a class="media-with-text__link" href="{{ block.settings.btn_primary_url }}">
+                  {{- block.settings.btn_primary_text }} &rarr;
+                </a>
+              {% elsif block.settings.btn_primary_text != blank %}
                 <div class="d-inline-flex m-n2">
                   {% unless block.settings.btn_primary_text == blank %}
                     <a 
@@ -96,7 +110,7 @@
                     </a>
                   {% endunless %}
                 </div>
-              {% endunless %}
+              {% endif %}
             </div>
           </div>
         </div>
@@ -469,6 +483,13 @@
         {
           "type": "header",
           "content": "Spacing"
+        },
+        {
+          "type": "checkbox",
+          "id": "editorial",
+          "label": "Editorial style",
+          "default": false,
+          "info": "Portrait 4:5 image, small eyebrow, the primary button as an underlined link, and its own spacing. Ignores image orientation and top/bottom spacing."
         },
         {
           "type": "range",

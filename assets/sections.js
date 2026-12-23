@@ -24,3 +24,19 @@ class Navbar extends HTMLElement {
   }
 }
 customElements.define('navbar-wrapper', Navbar)
+
+class ProductScroller extends HTMLElement {
+  constructor () {
+    super()
+
+    this.addEventListener('click', event => {
+      const button = event.target.closest('[data-scroll]')
+      if (!button) return
+
+      const track = this.querySelector('.product-track')
+      const step = track.firstElementChild?.offsetWidth || track.offsetWidth
+      track.scrollBy({ left: Number(button.dataset.scroll) * (step + 20) })
+    })
+  }
+}
+customElements.define('product-scroller', ProductScroller)

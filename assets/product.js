@@ -139,6 +139,49 @@ class ProductForm extends HTMLElement {
 }
 customElements.define('product-form', ProductForm)
 
+class QuickAdd extends HTMLElement {
+  constructor () {
+    super()
+
+    this.addEventListener('submit', event => this.onSubmit(event))
+
+    this.addEventListener('click', event => {
+      if (!event.target.closest('[data-pick-size]')) return
+
+      this.classList.add('is-picking')
+      this.querySelector('.product-card__size:not([disabled])')?.focus()
+    })
+  }
+
+  async onSubmit (event) {
+    event.preventDefault()
+
+    const button = event.submitter
+    if (!button) return
+
+    const formData = new FormData(event.target)
+    formData.set('id', button.value)
+
+    button.disabled = true
+    const added = await document.querySelector('cart-container').add(formData, { open: false })
+    button.disabled = false
+
+    this.classList.remove('is-picking')
+    if (added) this.showAdded()
+  }
+
+  showAdded () {
+    const label = this.querySelector('.product-card__add')
+    this.label = this.label || label.textContent
+    this.querySelector('details')?.removeAttribute('open')
+    label.textContent = this.dataset.addedLabel
+
+    clearTimeout(this.timer)
+    this.timer = setTimeout(() => { label.textContent = this.label }, 1400)
+  }
+}
+customElements.define('quick-add', QuickAdd)
+
 class ProductMediaGallery extends HTMLElement {
   constructor () {
     super()

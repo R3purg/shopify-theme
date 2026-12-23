@@ -23,7 +23,7 @@ class Cart extends HTMLElement {
     this.adjustCollapses()
   }
 
-  async add (formData) {
+  async add (formData, { open = true } = {}) {
     formData.append('sections', ['cart-count-badge', 'offcanvas-cart'])
     formData.append('sections_url', window.location.pathname)
 
@@ -42,13 +42,18 @@ class Cart extends HTMLElement {
       this.showError(data.description)
     }
 
-    document.querySelectorAll('.offcanvas').forEach(offcanvas => {
-      if (offcanvas.id === 'offcanvas-cart') {
-        window.bootstrap.Offcanvas.getOrCreateInstance(offcanvas).show()
-      } else {
-        window.bootstrap.Offcanvas.getOrCreateInstance(offcanvas).hide()
-      }
-    })
+    // Errors are shown inside the drawer, so it opens for them even on a silent add.
+    if (open || !response.ok) {
+      document.querySelectorAll('.offcanvas').forEach(offcanvas => {
+        if (offcanvas.id === 'offcanvas-cart') {
+          window.bootstrap.Offcanvas.getOrCreateInstance(offcanvas).show()
+        } else {
+          window.bootstrap.Offcanvas.getOrCreateInstance(offcanvas).hide()
+        }
+      })
+    }
+
+    return response.ok
   }
 
   async change (id, quantity) {

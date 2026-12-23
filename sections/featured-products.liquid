@@ -1,31 +1,24 @@
 {% liquid
-  if section.settings.collection == blank
+  assign recommending = false
+  if section.settings.recommended_mode and request.page_type == 'product'
+    assign recommending = true
+  endif
+
+  if recommending
+    assign products = recommendations.products
+  elsif section.settings.collection == blank
     assign products = section.settings.products
   else
-    assign products = collections[section.settings.collection].products
+    assign products = section.settings.collection.products
+  endif
+
+  assign card_style = 'stacked'
+  if section.settings.layout == 'scroller'
+    assign card_style = 'overlay'
   endif
 %}
 
-{% capture empty_state %}
-  {% unless request.page_type == 'product' %}
-    {% for num in (1..section.settings.limit) %}
-      <div class="swiper-slide p-4 p-desktop-5">
-        <div class="product-card text-center">
-          {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
-          {{ 'product-' | append: current | placeholder_svg_tag: 'product-card-img img-thumbnail mb-4' }}
-          <h3 class="product-card-title h6 mb-1">
-            Product {{ current }}
-          </h3>
-          <p class="mb-0">
-            $19.99
-          </p>
-        </div>
-      </div>
-    {% endfor %}
-  {% endunless %}
-{% endcapture %}
-
-{% if section.settings.recommended_mode and request.page_type == 'product' %}
+{% if recommending %}
 <script>
   async function initProductRecommendations ()  {
     const sectionId = '{{ section.id }}'
@@ -33,14 +26,11 @@
     const productId = {{ product.id }}
     const limit = {{ section.settings.limit }}
     const intent = '{{ section.settings.recommended_mode_intent }}'
-    
+
     const url = `${baseUrl}?section_id=${sectionId}&product_id=${productId}&limit=${limit}&intent=${intent}`
 
     const response = await fetch(url)
     const data = await response.text()
-
-    // console.log(url)
-    // console.log(data)
 
     document.querySelector('#featured-products-{{ section.id }}')
       .closest('.shopify-section').outerHTML = data
@@ -54,71 +44,67 @@
     if (e.target.querySelector('.featured-products')) {
       initProductRecommendations()
     }
-  })  
+  })
 </script>
 {% endif %}
 
-<swiper-slider
-  id="featured-products-{{ section.id }}" 
+<product-scroller
+  id="featured-products-{{ section.id }}"
   class="
-    featured-products swiper-slider
-    {{ section.settings.bg_color }} 
+    featured-products featured-products--{{ section.settings.layout }}
+    {{ section.settings.bg_color }}
     {{ section.settings.bg_gradient }}
     {{ section.settings.text_color }}
     {{ section.settings.border_top_width | prepend: 'border-top-' }}
     {{ section.settings.border_bottom_width | prepend: 'border-bottom-' }}
-    {{ section.settings.border_color }} 
-    {{ section.settings.pt | prepend: 'pt-' }} 
-    {{ section.settings.pb | prepend: 'pb-' }}
+    {{ section.settings.border_color }}
   "
   style="
     --bs-bg-opacity: {{ section.settings.bg_opacity | append: '%' }};
     --bs-border-opacity: {{ section.settings.border_opacity | append: '%' }};
-  "
-  data-section-id="{{ section.id }}"
-  data-slider-speed="{{ section.settings.slider_speed }}"
-  data-slider-navigation="{{ section.settings.slider_navigation }}"
-  data-slider-pagination="{{ section.settings.slider_pagination }}"
-  data-slider-scrollbar="{{ section.settings.slider_scrollbar }}"
-  data-slider-autoplay="{{ section.settings.slider_autoplay }}"
-  data-breakpoint-mobile="{{ section.settings.breakpoint_mobile }}"
-  data-breakpoint-tablet="{{ section.settings.breakpoint_tablet }}"
-  data-breakpoint-desktop="{{ section.settings.breakpoint_desktop }}">
-  <div 
+  ">
+  <div
     class="container"
     style="max-width: {{ section.settings.container_max_width | append: 'px' }};">
-    {% render 'section-header' %}
-    <div class="swiper mx-n4 mx-desktop-n5 mt-n3 mt-desktop-n5">
-      <div class="swiper-wrapper">
-        {% if section.settings.recommended_mode and request.path contains 'recommendations' %}
-          {% for product in recommendations.products %}
-            <div class="swiper-slide p-4 p-desktop-5">
-              {% render 'product-card', product: product %}
-            </div>
-          {% endfor %}
-        {% elsif products == blank %}
-          {{ empty_state }}
-        {% else %}
-          {% for product in products limit: section.settings.limit %} 
-            <div class="swiper-slide p-4 p-desktop-5">
-              {% render 'product-card', product: product %}
-            </div>
-          {% endfor %}
+    {% if section.settings.header_title != blank %}
+      <div class="section-heading">
+        <h2 class="title mb-0 {{ section.settings.header_title_font_size }}">
+          {{ section.settings.header_title }}
+        </h2>
+        {% if section.settings.layout == 'scroller' %}
+          <div class="section-heading__controls">
+            <button type="button" data-scroll="-1" aria-label="{{ 'general.accessibility.previous' | t }}">&larr;</button>
+            <button type="button" data-scroll="1" aria-label="{{ 'general.accessibility.next' | t }}">&rarr;</button>
+          </div>
         {% endif %}
       </div>
-      <div class="swiper-controls">
-        <div class="swiper-pagination"></div>
-        <div class="swiper-scrollbar"></div>
-        <div class="swiper-button-prev">
-          {% render 'svg-icons', icon: 'chevron-left', size: 24 %}
-        </div>
-        <div class="swiper-button-next">
-          {% render 'svg-icons', icon: 'chevron-right', size: 24 %}
-        </div>
+    {% endif %}
+    {% if section.settings.header_description != blank %}
+      <div class="description rte {{ section.settings.header_description_font_size }}">
+        {{ section.settings.header_description }}
       </div>
-    </div>
+    {% endif %}
+
+    <ul class="product-track list-unstyled" role="list">
+      {% for product in products limit: section.settings.limit %}
+        <li>
+          {% render 'product-card', product: product, style: card_style %}
+        </li>
+      {% else %}
+        {% unless recommending %}
+          {% for number in (1..4) %}
+            <li>
+              <div class="product-card__media">
+                {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
+                {{ 'product-' | append: current | placeholder_svg_tag: 'product-card__img' }}
+              </div>
+            </li>
+          {% endfor %}
+        {% endunless %}
+      {% endfor %}
+    </ul>
   </div>
-</swiper-slider>
+</product-scroller>
 
 {% schema %}
 {
@@ -226,6 +212,16 @@
       "content": "General"
     },
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "scroller",
+      "options": [
+        { "value": "scroller", "label": "Scrolling row with arrows" },
+        { "value": "grid", "label": "Grid" }
+      ]
+    },
+    {
       "type": "paragraph",
       "content": "Choose whether to display your products by selecting them individually or through a collection. If this section is published on the product page, the \"recommended mode\" is suggested to be used."
     },
@@ -297,8 +293,7 @@
     {
       "type": "richtext",
       "id": "header_description",
-      "label": "Description (optional)",
-      "default": "<p>Add on optional description for this section</p>"
+      "label": "Description (optional)"
     },
     {
       "type": "select",
@@ -312,125 +307,8 @@
         { "value": "fs-xl", "label": "xl" },
         { "value": "fs-xxl", "label": "xxl" }
       ]
-    },
-    {
-      "type": "header",
-      "content": "Slider"
-    },
-    {
-      "type": "range",
-      "id": "slider_speed",
-      "label": "Speed",
-      "default": 300,
-      "min": 0,
-      "max": 2000,
-      "step": 100,
-      "unit": "ms"
-    },
-    {
-      "type": "checkbox",
-      "id": "slider_navigation",
-      "label": "Show navigation (arrows)",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "slider_pagination",
-      "label": "Show pagination",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "slider_pagination_type",
-      "label": "Pagination type",
-      "default": "bullets", 
-      "options": [
-        { "value": "bullets", "label": "Bullets" },
-        { "value": "fraction", "label": "Fraction" }
-      ],
-      "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https://www.kondasoft.com/collections/shopify-themes)"
-    },
-    {
-      "type": "checkbox",
-      "id": "slider_scrollbar",
-      "label": "Show scrollbar",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "slider_partial_slides_mobile",
-      "label": "Partial slides on mobile",
-      "default": false,
-      "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https://www.kondasoft.com/collections/shopify-themes)"
-    },
-    {
-      "type": "range",
-      "id": "slider_autoplay",
-      "label": "Autoplay",
-      "min": 0,
-      "max": 10,
-      "default": 0,
-      "unit": "sec",
-      "info": "Selecing \"0\" will disable autoplay."
-    },
-    {
-      "type": "header",
-      "content": "Breakpoints",
-      "info": "Adjust items per slide based on the screen resolution"
-    },
-    {
-      "type": "range",
-      "id": "breakpoint_mobile",
-      "label": "Mobile (<600px)",
-      "min": 1,
-      "max": 3,
-      "step": 1,
-      "default": 1
-    },
-    {
-      "type": "range",
-      "id": "breakpoint_tablet",
-      "label": "Tablet (≥600px)",
-      "min": 1,
-      "max": 4,
-      "step": 1,
-      "default": 2
-    },
-    {
-      "type": "range",
-      "id": "breakpoint_desktop",
-      "label": "Desktop (≥1200px)",
-      "min": 1,
-      "max": 6,
-      "step": 1,
-      "default": 4
-    },
-    {
-      "type": "header",
-      "content": "Spacing"
-    },
-    {
-      "type": "range",
-      "id": "pt",
-      "label": "Top",
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "default": 10
-    },
-    {
-      "type": "range",
-      "id": "pb",
-      "label": "Bottom",
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "default": 10
     }
   ],
-  "disabled_on": {
-    "groups": ["header", "footer"]
-  },
   "presets": [
     {
       "name": "Featured products"

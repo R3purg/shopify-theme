@@ -65,7 +65,7 @@
                   width="800"
                   height="{{ 800 | divided_by: block.settings.img_mobile.aspect_ratio | round }}"
                   loading="{{ media_loading }}"
-                  style="{{ media_mobile_height }}"
+                  style="{{ media_mobile_height }} object-position: {{ block.settings.img_mobile.presentation.focal_point }};"
                 >
               </div>
               <div class="d-none d-tablet-block">
@@ -76,7 +76,7 @@
                   width="1600"
                   height="{{ 1600 | divided_by: block.settings.img_desktop.aspect_ratio | round }}"
                   loading="{{ media_loading }}"
-                  style="{{ media_desktop_height }}"
+                  style="{{ media_desktop_height }} object-position: {{ block.settings.img_desktop.presentation.focal_point }};"
                 >
               </div>
             {% else %}
@@ -312,7 +312,7 @@
       "id": "carousel_transition_duration",
       "label": "Transition duration",
       "min": 100,
-      "max": 1000,
+      "max": 2000,
       "step": 50,
       "default": 500,
       "unit": "ms"

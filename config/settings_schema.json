@@ -377,22 +377,6 @@
     "settings": [
       {
         "type": "select",
-        "id": "product_card_text_align",
-        "label": "Text align",
-        "default": "text-center",
-        "options": [
-          {
-            "value": "text-start",
-            "label": "Left"
-          },
-          {
-            "value": "text-center",
-            "label": "Center"
-          }
-        ]
-      },
-      {
-        "type": "select",
         "id": "product_card_img_mode",
         "label": "Image mode",
         "options": [
@@ -547,91 +531,10 @@
         "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https:\/\/www.kondasoft.com\/collections\/shopify-themes)"
       },
       {
-        "type": "select",
-        "id": "product_card_title_font_size",
-        "label": "Title font-size",
-        "default": "fs-lg",
-        "options": [
-          {
-            "value": "fs-sm",
-            "label": "sm"
-          },
-          {
-            "value": "fs-md",
-            "label": "md"
-          },
-          {
-            "value": "fs-lg",
-            "label": "lg"
-          },
-          {
-            "value": "fs-xl",
-            "label": "xl"
-          },
-          {
-            "value": "fs-xxl",
-            "label": "xxl"
-          }
-        ]
-      },
-      {
         "type": "checkbox",
         "id": "product_card_show_atc_form",
         "label": "Show \"Add to cart\" form",
         "default": true
-      },
-      {
-        "type": "select",
-        "id": "product_card_atc_btn_color",
-        "label": "\"Add to cart\" button color",
-        "default": "btn-primary",
-        "options": [
-          {
-            "group": "Solid",
-            "value": "btn-primary",
-            "label": "Primary"
-          },
-          {
-            "group": "Solid",
-            "value": "btn-secondary",
-            "label": "Secondary"
-          },
-          {
-            "group": "Solid",
-            "value": "btn-white",
-            "label": "White"
-          },
-          {
-            "group": "Light",
-            "value": "btn-light-primary",
-            "label": "Primary"
-          },
-          {
-            "group": "Light",
-            "value": "btn-light-secondary",
-            "label": "Secondary"
-          },
-          {
-            "group": "Light",
-            "value": "btn-light-white",
-            "label": "White"
-          },
-          {
-            "group": "Outline",
-            "value": "btn-outline-primary",
-            "label": "Primary"
-          },
-          {
-            "group": "Outline",
-            "value": "btn-outline-secondary",
-            "label": "Secondary"
-          },
-          {
-            "group": "Outline",
-            "value": "btn-outline-white",
-            "label": "White"
-          }
-        ]
       },
       {
         "type": "select",
@@ -653,9 +556,9 @@
       {
         "type": "text",
         "id": "product_card_color_swatches",
-        "label": "Color swatches",
+        "label": "Color option names",
         "default": "Color, color",
-        "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https:\/\/www.kondasoft.com\/collections\/shopify-themes)"
+        "info": "Comma separated. Product cards show these options as dots, using Shopify's swatch colors."
       }
     ]
   },

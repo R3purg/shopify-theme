@@ -116,6 +116,10 @@
     "localization": {
       "title": "Localization"
     },
+    "shop_the_look": {
+      "view_on_instagram": "View on Instagram",
+      "shop_product": "Shop {{ title }}"
+    },
     "footer": {
       "rights_reserved": "All rights reserved."
     },
@@ -158,6 +162,11 @@
     "choose_options": "Choose options",
     "select_variant": "Selecto variant",
     "quick_view": "Quick view",
+    "quick_add": "Quick Add",
+    "added": "Added ✓",
+    "add_size": "Add size {{ size }} to cart",
+    "new": "New",
+    "rating": "Rated {{ rating }} out of 5",
     "regular_price": "Regular price",
     "sale_price": "Sale price",
     "stock_indicator": {

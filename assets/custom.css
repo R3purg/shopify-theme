@@ -24,6 +24,36 @@ h6,
   line-height: 1.15;
 }
 
+/* Type scale from the design. */
+h1,
+.h1 {
+  font-size: clamp(2rem, 4.5vw, 3.375rem);
+}
+
+h2,
+.h2 {
+  font-size: clamp(1.625rem, 3.2vw, 2.625rem);
+}
+
+.h3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Only h1, h2 and collection names use the serif face. */
+h3,
+h4,
+h5,
+h6,
+.product-card-title,
+.cart-item-product-title,
+.accordion-header {
+  font-family: var(--bs-body-font-family);
+}
+
+.collection-card-title {
+  font-family: var(--bs-headings-font-family);
+}
+
 p,
 .description,
 .rte {
@@ -35,15 +65,33 @@ a {
   transition: color var(--jp-ease), opacity var(--jp-ease);
 }
 
+.rte a {
+  color: var(--bs-primary);
+}
+
+.rte a:hover {
+  color: var(--jp-link-hover);
+}
+
+#footer .rte a,
+.text-white .rte a {
+  color: inherit;
+}
+
 .btn {
   border-radius: 0.125rem;
   min-height: 2.75rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.875rem 1.875rem;
   transition: background-color var(--jp-ease), border-color var(--jp-ease), color var(--jp-ease), transform var(--jp-ease);
 }
 
-.btn:hover {
-  transform: translateY(-1px);
+.btn-primary {
+  --bs-btn-hover-bg: var(--jp-primary-hover);
+  --bs-btn-hover-border-color: var(--jp-primary-hover);
+}
+
+.hero-carousel .btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn:focus-visible,
@@ -80,11 +128,11 @@ textarea:focus-visible,
   border-radius: 0.25rem;
 }
 
-@media (max-width: 767.98px) {
-  .container {
-    padding-right: 1.25rem;
-    padding-left: 1.25rem;
-  }
+/* The design's max width excludes its 5vw side padding. */
+.container {
+  max-width: calc(var(--bs-container-max-width) + 10vw);
+  padding-right: 5vw;
+  padding-left: 5vw;
 }
 
 /* Header: retain the theme's existing navigation architecture. */

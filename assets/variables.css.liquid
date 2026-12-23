@@ -2,10 +2,12 @@
     Fonts 
 {% endcomment %}
 {{ settings.font_headings | font_face: font_display: 'swap' }}
+{{ settings.font_headings | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
 
 {% unless settings.font_body.system %}
   {{ settings.font_body | font_face: font_display: 'swap' }}
   {{ settings.font_body | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
+  {{ settings.font_body | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
   {{ settings.font_body | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
   {{ settings.font_body | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
 {% endunless %}
@@ -18,6 +20,8 @@
   --bs-primary-rgb: {{ settings.color_primary | color_to_rgb | remove: 'rgb(' | remove: ')' }};
   --bs-secondary: {{ settings.color_secondary }};
   --bs-secondary-rgb: {{ settings.color_secondary | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+  --jp-primary-hover: {{ settings.color_primary | color_lighten: 5 }};
+  --jp-link-hover: {{ settings.color_primary | color_darken: 8 }};
   --bs-body-bg: {{ settings.color_body_bg }};
   --bs-body-bg-rgb: {{ settings.color_body_bg | color_to_rgb | remove: 'rgb(' | remove: ')' }};
   --bs-body-color: {{ settings.color_body_color }};
@@ -32,10 +36,10 @@
   {% comment -%} 
     Typography
   {%- endcomment -%}
-  --bs-body-font-family: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+  --bs-body-font-family: "{{ settings.font_body.family }}", {{ settings.font_body.fallback_families }};
   --bs-body-font-weight: {{ settings.font_body.weight }};
-  --bs-body-font-size: {{ settings.font_body_size | append: 'rem'  }};
-  --bs-headings-font-family: {{ settings.font_headings.family }}, {{ settings.font_headings.fallback_families }};
+  --bs-body-font-size: {{ settings.font_body_size | default: 1 | append: 'rem'  }};
+  --bs-headings-font-family: "{{ settings.font_headings.family }}", {{ settings.font_headings.fallback_families }};
   --bs-headings-font-weight: {{ settings.font_headings.weight }};
   --bs-headings-text-transform: {{ settings.headings_text_transform }};
 

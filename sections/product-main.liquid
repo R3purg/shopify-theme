@@ -1,43 +1,55 @@
 {% liquid
   assign variants_json = product.variants | json
+  assign form_id = 'product-form-' | append: product.id
+  assign current_variant = product.selected_or_first_available_variant
+
+  assign breadcrumb_collection = collection
+  if breadcrumb_collection == blank
+    assign breadcrumb_collection = product.collections.first
+  endif
 %}
 
-<section 
-  id="product-main{{ product.id }}" 
+<section
+  id="product-main{{ product.id }}"
   class="
     product-main
-    {{ section.settings.bg_color }} 
+    {{ section.settings.bg_color }}
     {{ section.settings.bg_gradient }}
-    {{ section.settings.text_color }} 
+    {{ section.settings.text_color }}
     {{ section.settings.border_top_width | prepend: 'border-top-' }}
     {{ section.settings.border_bottom_width | prepend: 'border-bottom-' }}
-    {{ section.settings.border_color }} 
-    {{ section.settings.pt | prepend: 'pt-0 pt-tablet-' }}
-    {{ section.settings.pb | prepend: 'pb-' }}
+    {{ section.settings.border_color }}
   "
   style="
     --bs-bg-opacity: {{ section.settings.bg_opacity | append: '%' }};
     --bs-border-opacity: {{ section.settings.border_opacity | append: '%' }};
   ">
-  <div 
-    class="container" 
+  <div
+    class="container"
     style="max-width: {{ section.settings.container_max_width | append: 'px' }};">
-    <div 
+    <nav class="product-breadcrumb" aria-label="{{ 'general.accessibility.breadcrumb' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a> /
+      {% if breadcrumb_collection != blank %}
+        <a href="{{ breadcrumb_collection.url }}">{{ breadcrumb_collection.title }}</a> /
+      {% endif %}
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+    <div
       class="product-contents position-relative"
       data-quick-view-contents
       data-recently-viewed-set
       data-product-url="{{ product.url }}">
       <a class="visually-hidden-focusable" href="#product-inner-{{ product.id }}">
         {{ 'general.accessibility.skip_product_content' | t }}
-      </a>      
-      <div class="row">
-        <div class="col-desktop-9 mb-5 mb-desktop-0">
+      </a>
+      <div class="product-layout">
+        <div>
           {% render 'product-block-media-gallery' %}
         </div>
-        <div class="col-desktop-9">
+        <div class="product-info">
           <div id="product-inner-{{ product.id }}">
             <product-form>
-              {% form 'product', product, data-productid: product.id, data-variants: variants_json %}
+              {% form 'product', product, id: form_id, data-productid: product.id, data-variants: variants_json %}
                 <input type="hidden" name="id" data-productid="{{ product.id }}" value="{{ product.selected_or_first_available_variant.id }}">
                 {% liquid
                   for block in section.blocks
@@ -74,12 +86,44 @@
       </div>
     </div>
   </div>
+
+  {% if section.settings.sticky_atc %}
+    <sticky-add-to-cart class="product-sticky-bar">
+      <div class="product-sticky-bar__product">
+        {% if product.featured_image %}
+          {{ current_variant.featured_image | default: product.featured_image | image_url: width: 88 | image_tag: class: 'product-sticky-bar__img', alt: '' }}
+        {% endif %}
+        <div>
+          <div class="product-sticky-bar__title">{{ product.title }}</div>
+          <div class="product-sticky-bar__price" data-price>{{ current_variant.price | money }}</div>
+        </div>
+      </div>
+      <button
+        class="btn btn-primary"
+        type="submit"
+        name="add"
+        form="{{ form_id }}"
+        {% unless current_variant.available %}disabled{% endunless %}>
+        {% if current_variant.available %}
+          {{ 'product.add_to_cart' | t }}
+        {% else %}
+          {{ 'product.sold_out' | t }}
+        {% endif %}
+      </button>
+    </sticky-add-to-cart>
+  {% endif %}
 </section>
 
 {% schema %}
 {
   "name": "Product main",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "sticky_atc",
+      "label": "Show sticky add to cart bar",
+      "default": true
+    },
     {
       "type": "header",
       "content": "Styling"
@@ -181,28 +225,6 @@
       "id": "container_max_width",
       "label": "Container max-width (px)",
       "info": "Leave empty to use the global container width"
-    },
-    {
-      "type": "header",
-      "content": "Spacing"
-    },
-    {
-      "type": "range",
-      "id": "pt",
-      "label": "Top",
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "default": 10
-    },
-    {
-      "type": "range",
-      "id": "pb",
-      "label": "Bottom",
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "default": 10
     }
   ],
   "blocks": [
@@ -212,123 +234,14 @@
       "limit": 1,
       "settings": [
         {
-          "type": "select",
-          "id": "img_orientation",
-          "label": "Image orientation",
-          "default": "ratio-1x1",
-          "options": [
-            { "group": "Adapt", "value": "adapt", "label": "Adapt" },
-            { "group": "Square", "value": "ratio-1x1", "label": "1x1" },
-            { "group": "Horizontal", "value": "ratio-4x3", "label": "4x3" },
-            { "group": "Horizontal", "value": "ratio-16x9", "label": "16x9" },
-            { "group": "Horizontal", "value": "ratio-21x9", "label": "21x9" },
-            { "group": "Vertical", "value": "ratio-3x4", "label": "3x4" },
-            { "group": "Vertical", "value": "ratio-9x16", "label": "9x16" },
-            { "group": "Vertical", "value": "ratio-9x21", "label": "9x21" }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "img_border",
-          "label": "Image border",
-          "default": "img-thumbnail",
-          "options": [
-            { "value": "", "label": "None" },
-            { "value": "rounded", "label": "Rounded" },
-            { "value": "img-thumbnail", "label": "Thumbnail" }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "effect",
-          "label": "Effect",
-          "default": "slide", 
-          "options": [
-            { "value": "slide", "label": "Slide" },
-            { "value": "fade", "label": "Fade" },
-            { "value": "cube", "label": "Cube" },
-            { "value": "coverflow", "label": "Coverflow" },
-            { "value": "flip", "label": "Flip" },
-            { "value": "creative", "label": "Creative" }
-          ],
-          "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https://www.kondasoft.com/collections/shopify-themes)"
-        },
-        {
           "type": "range",
           "id": "speed",
-          "label": "Speed",
+          "label": "Slide speed",
           "default": 300,
           "min": 0,
           "max": 2000,
           "step": 100,
           "unit": "ms"
-        },
-        {
-          "type": "select",
-          "id": "controls_color", 
-          "label": "Controls color",
-          "options": [
-            { "value": "primary", "label": "Primary" },
-            { "value": "secondary", "label": "Secondary" },
-            { "value": "body-color", "label": "Body" },
-            { "value": "white", "label": "White" }
-          ],
-          "default": "white"
-        },
-        {
-          "type": "select",
-          "id": "pagination_type",
-          "label": "Pagination type",
-          "default": "fraction", 
-          "options": [
-            { "value": "bullets", "label": "Bullets" },
-            { "value": "fraction", "label": "Fraction" }
-          ],
-          "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https://www.kondasoft.com/collections/shopify-themes)"
-        },
-        {
-          "type": "checkbox",
-          "id": "scrollbar",
-          "label": "Show scrollbar",
-          "default": true,
-          "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https://www.kondasoft.com/collections/shopify-themes)"
-        },
-        {
-          "type": "select",
-          "id": "show_thumbs",
-          "label": "Show thumbnails",
-          "default": "show",
-          "options": [
-            { "value": "hide", "label": "Hide" },
-            { "value": "show", "label": "Show" },
-            { "value": "desktop-only", "label": "Desktop-only" }
-          ]
-        },
-        {
-          "type": "range",
-          "id": "thumbs_per_view",
-          "label": "Thumbnails per view",
-          "default": 5,
-          "min": 2,
-          "max": 8
-        },
-        {
-          "type": "checkbox",
-          "id": "full_screen",
-          "label": "Enable full-screen gallery",
-          "default": true,
-          "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https://www.kondasoft.com/collections/shopify-themes)"
-        },
-        {
-          "type": "select",
-          "id": "full_screen_effect",
-          "label": "Full screen - Effect",
-          "default": "zoom",
-          "options": [
-            { "value": "slide", "label": "Slide" },
-            { "value": "fade", "label": "Fade" },
-            { "value": "zoom", "label": "Zoom" }
-          ]
         }
       ]
     },
@@ -338,40 +251,16 @@
       "limit": 1,
       "settings": [
         {
-          "type": "select",
-          "id": "title_font_size",
-          "label": "Title font-size",
-          "default": "h2",
-          "options": [
-            { "value": "h1", "label": "H1" },
-            { "value": "h2", "label": "H2" },
-            { "value": "h3", "label": "H3" },
-            { "value": "h4", "label": "H4" },
-            { "value": "h5", "label": "H5" },
-            { "value": "h6", "label": "H6" }
-          ]
+          "type": "checkbox",
+          "id": "show_category",
+          "label": "Show product type above the title",
+          "default": true
         },
         {
-          "type": "header",
-          "content": "Spacing"
-        },
-        {
-          "type": "range",
-          "id": "pt",
-          "label": "Top",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 3
-        },
-        {
-          "type": "range",
-          "id": "pb",
-          "label": "Bottom",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 3
+          "type": "checkbox",
+          "id": "show_rating",
+          "label": "Show rating",
+          "default": true
         }
       ]
     },
@@ -382,19 +271,6 @@
       "settings": [
         {
           "type": "select",
-          "id": "font_size",
-          "label": "Font-size",
-          "default": "fs-lg",
-          "options": [
-            { "value": "fs-sm", "label": "sm" },
-            { "value": "fs-md", "label": "md" },
-            { "value": "fs-lg", "label": "lg" },
-            { "value": "fs-xl", "label": "xl" },
-            { "value": "fs-xxl", "label": "xxl" }
-          ]
-        },
-        {
-          "type": "select",
           "id": "badge_discount_type",
           "label": "Sale badge discount type",
           "default": "percentage",
@@ -402,28 +278,6 @@
             { "value": "percentage", "label": "Percentage" },
             { "value": "value", "label": "Value" }
           ]
-        },
-        {
-          "type": "header",
-          "content": "Spacing"
-        },
-        {
-          "type": "range",
-          "id": "pt",
-          "label": "Top",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 3
-        },
-        {
-          "type": "range",
-          "id": "pb",
-          "label": "Bottom",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 3
         }
       ]
     },
@@ -445,31 +299,15 @@
         {
           "type": "text",
           "id": "color_swatches",
-          "label": "Color swatches",
+          "label": "Color option names",
           "default": "Color, color",
-          "info": "NOTE: This feature is supported only in our Premium Shopify Themes. [Browse premium themes](https://www.kondasoft.com/collections/shopify-themes)"
+          "info": "Comma separated. These options show as round swatches, using Shopify's swatch colors."
         },
         {
-          "type": "header",
-          "content": "Spacing"
-        },
-        {
-          "type": "range",
-          "id": "pt",
-          "label": "Top",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 4
-        },
-        {
-          "type": "range",
-          "id": "pb",
-          "label": "Bottom",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 4
+          "type": "page",
+          "id": "size_guide_page",
+          "label": "Size guide page",
+          "info": "Its content opens in a popup from the size option"
         }
       ]
     },
@@ -512,15 +350,16 @@
           ]
         },
         {
-          "type": "select",
-          "id": "atc_btn_size",
-          "label": "Button size",
-          "default": "",
-          "options": [
-            { "value": "btn-sm", "label": "Small" },
-            { "value": "", "label": "Medium" },
-            { "value": "btn-lg", "label": "Large" }
-          ]
+          "type": "checkbox",
+          "id": "show_price_in_button",
+          "label": "Show price in the button",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "stock_message",
+          "label": "In stock message",
+          "info": "Shown under the button while the selected variant is available"
         },
         {
           "type": "header",
@@ -530,7 +369,7 @@
           "type": "checkbox",
           "id": "show_buy_btn",
           "label": "Show button",
-          "default": true
+          "default": false
         },
         {
           "type": "select",
@@ -547,17 +386,6 @@
             { "group": "Outline", "value": "btn-outline-primary", "label": "Primary" },
             { "group": "Outline", "value": "btn-outline-secondary", "label": "Secondary" },
             { "group": "Outline", "value": "btn-outline-white", "label": "White" }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "buy_btn_size",
-          "label": "Button size",
-          "default": "",
-          "options": [
-            { "value": "btn-sm", "label": "Small" },
-            { "value": "", "label": "Medium" },
-            { "value": "btn-lg", "label": "Large" }
           ]
         },
         {
@@ -670,68 +498,10 @@
       "name": "Collapse",
       "settings": [
         {
-          "type": "image_picker",
-          "id": "icon",
-          "label": "Icon"
-        },
-        {
-          "type": "range",
-          "id": "icon_size",
-          "label": "Icon size",
-          "default": 20,
-          "min": 8,
-          "max": 32,
-          "unit": "px"
-        },
-        {
           "type": "text",
           "id": "title",
           "label": "Title",
           "default": "Collapse Title"
-        },
-        {
-          "type": "select",
-          "id": "title_font_family",
-          "label": "Title font-family",
-          "default": "",
-          "options": [
-              { "value": "", "label": "Body" },
-              { "value": "heading", "label": "Heading" }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "title_font_size",
-          "label": "Title font-size",
-          "default": "fs-md",
-          "options": [
-            { "value": "fs-xs", "label": "xs" },
-            { "value": "fs-sm", "label": "sm" },
-            { "value": "fs-md", "label": "md" },
-            { "value": "fs-lg", "label": "lg" },
-            { "value": "fs-xl", "label": "xl" }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "title_text_transform",
-          "label": "Title text-transform",
-          "default": "text-capitalize",
-          "options": [
-              { "value": "", "label": "Normal" },
-              { "value": "text-capitalize", "label": "Capitalize" },
-              { "value": "text-lowercase", "label": "Lowercase" },
-              { "value": "text-uppercase", "label": "Uppercase" }
-    
-          ]
-        },
-        {
-          "type": "range",
-          "id": "title_letter_spacing",
-          "label": "Title letter-spacing",
-          "default": 0,
-          "min": 0,
-          "max": 5
         },
         {
           "type": "richtext",
@@ -747,91 +517,10 @@
           "default": false
         },
         {
-          "type": "select",
-          "id": "description_font_size",
-          "label": "Description font-size",
-          "default": "fs-md",
-          "options": [
-            { "value": "fs-xs", "label": "xs" },
-            { "value": "fs-sm", "label": "sm" },
-            { "value": "fs-md", "label": "md" },
-            { "value": "fs-lg", "label": "lg" },
-            { "value": "fs-xl", "label": "xl" }
-          ]
-        },
-        {
-          "type": "header",
-          "content": "General"
-        },
-        {
-          "type": "range",
-          "id": "border_top_width",
-          "label": "Border top width",
-          "default": 1,
-          "min": 0,
-          "max": 16,
-          "step": 1,
-          "unit": "px"
-        },
-        {
-          "type": "range",
-          "id": "border_bottom_width",
-          "label": "Border bottom width",
-          "default": 0,
-          "min": 0,
-          "max": 16,
-          "step": 1,
-          "unit": "px"
-        },
-        {
-          "type": "select",
-          "id": "border_color",
-          "label": "Border color",
-          "default": "border-body",
-          "options": [
-            { "value": "border-primary", "label": "Primary" },
-            { "value": "border-secondary", "label": "Secondary" },
-            { "value": "border-body", "label": "Body" },
-            { "value": "border-white", "label": "White" }
-          ]
-        },
-        {
-          "type": "range",
-          "id": "border_opacity",
-          "label": "Border opacity",
-          "min": 0,
-          "max": 100,
-          "step": 1,
-          "default": 100,
-          "unit": "%"
-        },
-        {
           "type": "checkbox",
           "id": "open_by_default",
           "label": "Open by default",
           "default": false
-        },
-        {
-          "type": "header",
-          "content": "Spacing"
-        },
-        {
-          "type": "range",
-          "id": "pt",
-          "label": "Top",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "pb",
-          "label": "Bottom",
-          "min": 0,
-          "max": 20,
-          "step": 1,
-          "default": 0
         }
       ]
     },

@@ -5,6 +5,7 @@
   Accepts:
   - product: {object} The product object
   - style: {string} (Optional) 'overlay' puts Quick Add and stars on the card (home carousel).
+    'simple' shows image, name and price only (related products grid).
     The default shows a second image on hover, size chips, color dots and a button below.
 
   Usage:
@@ -13,8 +14,11 @@
 
 {% liquid
   assign overlay = false
+  assign show_quick_add = settings.product_card_show_atc_form
   if style == 'overlay'
     assign overlay = true
+  elsif style == 'simple'
+    assign show_quick_add = false
   endif
 
   assign color_names = settings.product_card_color_swatches | downcase | split: ','
@@ -108,7 +112,7 @@
             | image_url: width: 720
             | image_tag: class: 'product-card__img', widths: '240, 360, 480, 720', sizes: '(min-width: 860px) 320px, 70vw', loading: 'lazy'
           }}
-          {% if overlay == false and product.images[1] %}
+          {% if overlay == false and style != 'simple' and product.images[1] %}
             {{
               product.images[1]
               | image_url: width: 720
@@ -131,13 +135,13 @@
             {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}
           {% endif %}
         </span>
-      {% elsif overlay == false %}
+      {% elsif overlay == false and style != 'simple' %}
         {% if product.tags contains 'new' or product.tags contains 'New' %}
           <span class="product-card__badge">{{ 'product.new' | t }}</span>
         {% endif %}
       {% endif %}
 
-      {% if settings.product_card_show_atc_form %}
+      {% if show_quick_add %}
         {% if overlay %}
           <div class="product-card__quick">{{ quick_add }}</div>
         {% elsif quick_by_size %}
@@ -166,7 +170,7 @@
           {% else %}
             {% render 'product-rating-badge', product: product %}
           {% endif %}
-        {% elsif color_position > 0 %}
+        {% elsif color_position > 0 and style != 'simple' %}
           {% for option in product.options_with_values %}
             {% if option.position == color_position %}
               <ul class="product-card__colors list-unstyled">
@@ -185,7 +189,7 @@
       {% render 'product-card-price', product: product %}
     </div>
 
-    {% if settings.product_card_show_atc_form and overlay == false %}
+    {% if show_quick_add and overlay == false %}
       {{ quick_add }}
     {% endif %}
   {% endform %}

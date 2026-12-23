@@ -1,8 +1,30 @@
-{% liquid 
-  assign pt = block.settings.pt | prepend: 'pt-'
-  assign pb = block.settings.pb | prepend: 'pb-'
+{% liquid
+  assign category = product.type
+  if category == blank
+    assign category = product.collections.first.title
+  endif
+
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
 %}
 
-<h1 class="product-title title mb-0 {{ block.settings.title_font_size }} {{ pt }} {{ pb }}" {{ block.shopify_attributes }}>
-  {{ product.title }}
-</h1>
+<div class="product-heading" {{ block.shopify_attributes }}>
+  {% if block.settings.show_category and category != blank %}
+    <p class="product-heading__category">{{ category }}</p>
+  {% endif %}
+  <h1 class="product-title title">
+    {{ product.title }}
+  </h1>
+  {% if block.settings.show_rating %}
+    {% if rating and rating_count > 0 %}
+      {% assign stars = rating.rating | round %}
+      <p class="product-heading__rating">
+        <span aria-hidden="true">{% for star in (1..5) %}{% if star <= stars %}★{% else %}☆{% endif %}{% endfor %}</span>
+        <span class="visually-hidden">{{ 'product.rating' | t: rating: rating.rating }}</span>
+        <span>{{ 'product.count_reviews' | t: count: rating_count }}</span>
+      </p>
+    {% else %}
+      {% render 'product-rating-badge', product: product %}
+    {% endif %}
+  {% endif %}
+</div>

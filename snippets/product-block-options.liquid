@@ -1,51 +1,109 @@
-{% liquid 
-  assign pt = block.settings.pt | prepend: 'pt-'
-  assign pb = block.settings.pb | prepend: 'pb-'
+{% liquid
+  assign color_names = block.settings.color_swatches | downcase | split: ','
 %}
 
 {% unless product.has_only_default_variant %}
-  <ul 
-    class="product-options list-unstyled mb-0 {{ pt }} {{ pb }}"
-    aria-label="{{ 'product.product_options' | t }}">
+  <div class="product-options" aria-label="{{ 'product.product_options' | t }}" {{ block.shopify_attributes }}>
     {% for option in product.options_with_values %}
-      <li class="py-3">
-        {% if block.settings.options_style == 'buttons' %}       
-          <p class="mb-1">
-            {{ option.name }}
-          </p>
-          <ul class="size-buttons list-unstyled">
+      {% liquid
+        assign option_handle = option.name | handleize
+        assign option_name = option.name | downcase
+
+        assign is_color = false
+        for color_name in color_names
+          assign trimmed_name = color_name | strip
+          if option_name == trimmed_name
+            assign is_color = true
+          endif
+        endfor
+      %}
+
+      {% if block.settings.options_style == 'buttons' %}
+        <fieldset class="product-option">
+          <div class="product-option__head">
+            <legend>
+              {{ option.name }} &mdash; <span data-option-value>{{ option.selected_value }}</span>
+            </legend>
+            {% if option_name contains 'size' and block.settings.size_guide_page != blank %}
+              <button
+                class="product-option__guide"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#size-guide-{{ product.id }}">
+                {{ 'product.size_guide' | t }}
+              </button>
+            {% endif %}
+          </div>
+          <div class="{% if is_color %}product-swatches{% else %}product-sizes{% endif %}">
             {% for value in option.values %}
-              <li>
-                <input 
-                  class="visually-hidden" 
-                  type="radio" 
-                  name="option-{{ option.name | handleize }}" 
-                  id="option-{{ option.name | handleize }}-{{ value | handleize }}" 
-                  value="{{ value | escape }}"
-                  {% if option.selected_value == value %}checked{% endif %}>
-                <label for="option-{{ option.name | handleize }}-{{ value | handleize }}">
-                  {{ value }}
+              {% assign value_id = 'option-' | append: option_handle | append: '-' | append: forloop.index %}
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="option-{{ option_handle }}"
+                id="{{ value_id }}"
+                value="{{ value | escape }}"
+                {% if option.selected_value == value %}checked{% endif %}>
+              {% if is_color and value.swatch %}
+                <label
+                  class="product-swatch {% if value.available == false %}is-unavailable{% endif %}"
+                  for="{{ value_id }}"
+                  title="{{ value | escape }}"
+                  style="{% if value.swatch.image %}background-image: url('{{ value.swatch.image | image_url: width: 68 }}'){% else %}background-color: rgb({{ value.swatch.color.rgb }}){% endif %}">
+                  <span class="visually-hidden">{{ value }}</span>
                 </label>
-              </li>
+              {% else %}
+                <label
+                  class="product-size {% if value.available == false %}is-unavailable{% endif %}"
+                  for="{{ value_id }}">
+                  {{- value -}}
+                </label>
+              {% endif %}
             {% endfor %}
-          </ul>
-        {% else %}
-          <label class="form-label" for="option-{{ option.name | handleize }}">
+          </div>
+        </fieldset>
+      {% else %}
+        <div class="product-option">
+          <label class="form-label" for="option-{{ option_handle }}">
             {{ option.name }}
           </label>
           <select
-            id="option-{{ option.name | handleize }}"
-            name="option-{{ option.name | handleize }}"
+            id="option-{{ option_handle }}"
+            name="option-{{ option_handle }}"
             class="form-select">
             {% for value in option.values %}
-              <option 
-                value="{{ value | escape }}" {% if value == option.selected_value %}selected{% endif %}>
+              <option value="{{ value | escape }}" {% if value == option.selected_value %}selected{% endif %}>
                 {{ value }}
               </option>
             {% endfor %}
           </select>
-        {% endif %}
-      </li>
+        </div>
+      {% endif %}
     {% endfor %}
-  </ul>
+  </div>
+
+  {% if block.settings.size_guide_page != blank %}
+    <div
+      id="size-guide-{{ product.id }}"
+      class="modal fade size-guide"
+      tabindex="-1"
+      aria-labelledby="size-guide-label-{{ product.id }}"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="size-guide__head">
+            <h2 id="size-guide-label-{{ product.id }}" class="size-guide__title">
+              {{ block.settings.size_guide_page.title }}
+            </h2>
+            <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="{{ 'general.accessibility.close' | t }}">
+              {% render 'svg-icons', icon: 'x' %}
+            </button>
+          </div>
+          <div class="rte">
+            {{ block.settings.size_guide_page.content }}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
 {% endunless %}

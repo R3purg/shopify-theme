@@ -41,6 +41,7 @@ class ProductForm extends HTMLElement {
 
     console.log(selectedVariant)
 
+    this.updateOptionLabels(selectedOptions)
     this.adjustPricing(selectedVariant)
     this.adjustButtons(selectedVariant)
 
@@ -96,27 +97,52 @@ class ProductForm extends HTMLElement {
     }
   }
 
+  // Shows the chosen value next to each option name and dims values with no stock.
+  updateOptionLabels (selectedOptions) {
+    const variants = JSON.parse(this.form.dataset.variants)
+
+    this.querySelectorAll('.product-options .product-option').forEach((option, index) => {
+      const label = option.querySelector('[data-option-value]')
+      if (label) label.textContent = selectedOptions[index]
+
+      option.querySelectorAll('input[type="radio"]').forEach(radio => {
+        const wanted = selectedOptions.map((value, i) => i === index ? radio.value : value)
+        const available = variants.some(variant => variant.available && variant.options.every((value, i) => value === wanted[i]))
+        radio.nextElementSibling.classList.toggle('is-unavailable', !available)
+      })
+    })
+  }
+
   adjustButtons (selectedVariant) {
-    if (selectedVariant) {
-      if (selectedVariant.available) {
-        this.atcBtn.removeAttribute('disabled')
-        this.buyBtn?.removeAttribute('disabled')
-        this.atcBtn.innerHTML = window.theme.locales.product.add_to_cart
-      } else {
-        this.atcBtn.setAttribute('disabled', 'disabled')
-        this.buyBtn?.setAttribute('disabled', 'disabled')
-        this.atcBtn.innerHTML = window.theme.locales.product.sold_out
-      }
-    } else {
-      this.atcBtn.setAttribute('disabled', 'disabled')
-      this.buyBtn?.setAttribute('disabled', 'disabled')
-      this.atcBtn.innerHTML = window.theme.locales.product.unavailable
+    const available = Boolean(selectedVariant?.available)
+    const locale = window.theme.locales.product
+    const stickyBtn = document.querySelector(`sticky-add-to-cart button[form="${this.form.getAttribute('id')}"]`)
+
+    let label = locale.unavailable
+    if (selectedVariant) label = available ? locale.add_to_cart : locale.sold_out
+
+    let atcLabel = label
+    if (available && this.atcBtn.hasAttribute('data-show-price')) {
+      atcLabel = `${label} — ${window.Shopify.formatMoney(selectedVariant.price)}`
     }
+
+    this.atcBtn.textContent = atcLabel
+    this.atcBtn.disabled = !available
+    if (this.buyBtn) this.buyBtn.disabled = !available
+    if (stickyBtn) {
+      stickyBtn.textContent = label
+      stickyBtn.disabled = !available
+    }
+    this.querySelector('.product-stock-message')?.toggleAttribute('hidden', !available)
   }
 
   async onSubmit (event) {
     event.preventDefault()
 
+    // The sticky bar submits this form too, so ignore repeat presses while adding.
+    if (this.atcBtn.disabled) return
+
+    const label = this.atcBtn.innerHTML
     this.atcBtn.classList.add('loading')
     this.atcBtn.disabled = true
     this.atcBtn.setAttribute('aria-busy', 'true')
@@ -125,6 +151,7 @@ class ProductForm extends HTMLElement {
 
     await document.querySelector('cart-container').add(formData)
 
+    this.atcBtn.innerHTML = label
     this.atcBtn.classList.remove('loading')
     this.atcBtn.disabled = false
     this.atcBtn.setAttribute('aria-busy', 'false')
@@ -186,59 +213,23 @@ class ProductMediaGallery extends HTMLElement {
   constructor () {
     super()
 
-    const initialSlide = Number(this.dataset.initialSlide)
+    this.thumbs = this.querySelectorAll('.product-thumb')
 
     /** @type {Swiper} */
-    this.thumbs = new window.Swiper(this.querySelector('.swiper-thumbs'), this.thumbsOptions())
+    this.main = new window.Swiper(this.querySelector('.swiper-main'), {
+      speed: Number(this.dataset.speed),
+      initialSlide: Number(this.dataset.initialSlide),
+      on: { slideChange: swiper => this.markActive(swiper.activeIndex) }
+    })
 
-    /** @type {Swiper} */
-    this.main = new window.Swiper(this.querySelector('.swiper-main'), this.mainOptions())
+    this.thumbs.forEach(thumb =>
+      thumb.addEventListener('click', () => this.main.slideTo(Number(thumb.dataset.slide))))
 
-    this.main.slideTo(initialSlide)
-
-    this.setStickyPosition()
     this.listenVariantChange()
   }
 
-  thumbsOptions () {
-    /** @type {SwiperOptions} */
-    const options = {
-      slidesPerView: Number(this.dataset.thumbsPerView),
-      spaceBetween: 10
-    }
-    return options
-  }
-
-  mainOptions () {
-    /** @type {SwiperOptions} */
-    const options = {
-      speed: Number(this.dataset.speed),
-      rewind: true,
-      pagination: {
-        type: 'bullets',
-        el: '.swiper-pagination',
-        dynamicBullets: true,
-        dynamicMainBullets: 2,
-        renderFraction: function (currentClass, totalClass) {
-          return `<span class="${currentClass}"></span>/<span class="${totalClass}"></span>`
-        }
-      },
-      navigation: {
-        nextEl: this.querySelector('.swiper-button-next'),
-        prevEl: this.querySelector('.swiper-button-prev')
-      },
-      thumbs: {
-        swiper: this.thumbs,
-        autoScrollOffset: 1
-      }
-    }
-    return options
-  }
-
-  setStickyPosition () {
-    if (this.closest('.product-main') && window.matchMedia('(min-width: 1200px)').matches) {
-      this.style.top = `${(document.querySelector('.header-navbar')?.offsetHeight || 0) + 20}px`
-    }
+  markActive (index) {
+    this.thumbs.forEach((thumb, i) => thumb.setAttribute('aria-current', String(i === index)))
   }
 
   listenVariantChange () {
@@ -252,6 +243,25 @@ class ProductMediaGallery extends HTMLElement {
   }
 }
 customElements.define('product-media-gallery', ProductMediaGallery)
+
+class StickyAddToCart extends HTMLElement {
+  constructor () {
+    super()
+
+    window.addEventListener('kt.product.variant.change', (event) => {
+      const variant = event.detail
+      this.querySelector('[data-price]').textContent = window.Shopify.formatMoney(variant.price)
+
+      const image = this.querySelector('img')
+      const source = variant.featured_media?.preview_image?.src
+      if (image && source) {
+        image.removeAttribute('srcset')
+        image.src = `${source}${source.includes('?') ? '&' : '?'}width=88`
+      }
+    })
+  }
+}
+customElements.define('sticky-add-to-cart', StickyAddToCart)
 
 // Shopify Subscriptions app
 const adjustShopifySubscriptionsStyling = () => {

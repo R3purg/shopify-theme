@@ -167,6 +167,12 @@
     "choose_options": "Choose options",
     "select_variant": "Selecto variant",
     "quick_view": "Quick view",
+    "show_media": "Show image {{ number }} of {{ total }}",
+    "size_guide": "Size Guide",
+    "count_reviews": {
+      "one": "{{ count }} review",
+      "other": "{{ count }} reviews"
+    },
     "quick_add": "Quick Add",
     "added": "Added ✓",
     "add_size": "Add size {{ size }} to cart",

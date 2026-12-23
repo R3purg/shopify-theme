@@ -1,12 +1,10 @@
-{% liquid 
+{% liquid
   assign block = section.blocks | where: 'type', 'media_gallery' | first
 
+  assign initial_slide = 0
   assign current_variant = product.selected_or_first_available_variant
-
-  if current_variant.featured_image
-    assign initial_slide = product.selected_or_first_available_variant.featured_media.position | minus: 1
-  else
-    assign initial_slide = 0
+  if current_variant.featured_media
+    assign initial_slide = current_variant.featured_media.position | minus: 1
   endif
 %}
 
@@ -14,60 +12,50 @@
   {{ 'image' | placeholder_svg_tag: 'img-thumbnail' }}
 {% elsif block != nil %}
   <product-media-gallery
-    class="product-media-gallery"
-    data-product-id="{{ product.id }}"
+    class="product-media-gallery {% if product.media.size > 1 %}product-media-gallery--thumbs{% endif %}"
     data-initial-slide="{{ initial_slide }}"
     data-speed="{{ block.settings.speed }}"
-    data-thumbs-per-view="{{ block.settings.thumbs_per_view }}">
-    <div class="swiper-main-wrapper {{ block.settings.img_border }}">
-      <div 
-        class="swiper-main swiper"
-        style="--swiper-theme-color: {{ block.settings.controls_color | prepend: 'var(--bs-' | append: '-rgb)' }}">
-        <div class="swiper-wrapper">
+    {{ block.shopify_attributes }}>
+    {% if product.media.size > 1 %}
+      <div class="product-thumbs">
+        <ul class="list-unstyled">
           {% for media in product.media %}
-            {% liquid 
-              assign media_loading = 'eager' 
-              if forloop.index > 2
-                assign media_loading = 'lazy' 
-              endif
-            %}
-            <div class="swiper-slide" lazy="{% if media_loading == 'lazy' %}true{% endif %}">
-              {% case media.media_type %}
-                {% when 'image' %}
-                  {% render 'image-url', img: media, size: 800, orientation: block.settings.img_orientation, loading: media_loading, class: '' %}
-                {% when 'video' %}
-                  {{ media | video_tag: controls: true, image_size: '800x', loading: media_loading, class: 'bg-black w-100' }}
-              {% endcase %}
-            </div>
+            <li>
+              <button
+                class="product-thumb"
+                type="button"
+                data-slide="{{ forloop.index0 }}"
+                aria-current="{% if forloop.index0 == initial_slide %}true{% else %}false{% endif %}"
+                aria-label="{{ 'product.show_media' | t: number: forloop.index, total: forloop.length }}">
+                {{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy', alt: '' }}
+                {% if media.media_type != 'image' %}
+                  {% render 'svg-icons', icon: 'play', size: 18 %}
+                {% endif %}
+              </button>
+            </li>
           {% endfor %}
-        </div>
-        <div class="swiper-controls">
-          <div class="swiper-pagination"></div>
-          <div class="swiper-scrollbar"></div>
-          <div class="swiper-button-prev">
-            {% render 'svg-icons', icon: 'chevron-left', size: 24 %}
-          </div>
-          <div class="swiper-button-next">
-            {% render 'svg-icons', icon: 'chevron-right', size: 24 %}
-          </div>
-        </div>
+        </ul>
       </div>
-    </div>
-    <div 
-      class="swiper-thumbs swiper mt-4" 
-      data-show-thumbs="{{ block.settings.show_thumbs }}"
-      data-controls-color="{{ block.settings.controls_color }}"
-      {% if product.media.size < 2 %}hidden{% endif %}>
+    {% endif %}
+    <div class="swiper-main swiper">
       <div class="swiper-wrapper">
         {% for media in product.media %}
-          <div class="swiper-slide" data-media-type="{{ media.media_type }}">
-            {% case media.media_type %}
-              {% when 'image' %}
-                {% render 'image-url', img: media, size: 800, orientation: settings.product_img_orientation, class: 'img-thumbnail' %}
-              {% when 'video' %}
-                {% render 'svg-icons', icon: 'play', size: '18', aria-hidden: 'true' %}
-                {% render 'image-url', img: media.preview_image, size: 800, orientation: settings.product_img_orientation, class: 'img-thumbnail' %}
-            {% endcase %}
+          {% liquid
+            assign media_loading = 'lazy'
+            if forloop.index0 == initial_slide
+              assign media_loading = 'eager'
+            endif
+          %}
+          <div class="swiper-slide">
+            {% if media.media_type == 'image' %}
+              {{
+                media
+                | image_url: width: 1200
+                | image_tag: widths: '400, 600, 800, 1200', sizes: '(min-width: 860px) 420px, 75vw', loading: media_loading
+              }}
+            {% else %}
+              {{ media | media_tag }}
+            {% endif %}
           </div>
         {% endfor %}
       </div>

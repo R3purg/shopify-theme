@@ -1,7 +1,9 @@
 {% liquid
   assign recommending = false
-  if section.settings.recommended_mode and request.page_type == 'product'
-    assign recommending = true
+  if section.settings.recommended_mode
+    if request.page_type == 'product' or recommendations.performed
+      assign recommending = true
+    endif
   endif
 
   if recommending

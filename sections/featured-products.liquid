@@ -20,7 +20,7 @@
   endif
 %}
 
-{% if recommending %}
+{% if recommending and recommendations.performed != true %}
 <script>
   async function initProductRecommendations ()  {
     const sectionId = '{{ section.id }}'

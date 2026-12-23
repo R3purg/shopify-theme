@@ -915,54 +915,6 @@ textarea:focus-visible,
   transform: scale(1.08);
 }
 
-/* Collection: preserve native filtering and sorting in an editorial layout. */
-.collection-header {
-  display: flex;
-  align-items: center;
-  min-height: 20rem;
-  text-align: center;
-}
-
-.collection-header .container {
-  position: relative;
-  z-index: 1;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.collection-header .title {
-  max-width: 42rem;
-  margin: 0 auto 0.875rem;
-}
-
-.collection-header .description {
-  max-width: 38rem;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.collection-products .collection-utilities {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--jp-border);
-}
-
-.collection-products .collection-product-count {
-  color: var(--jp-ink-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-.collection-products .collection-utilities .btn {
-  min-height: 2.5rem;
-  padding-right: 1rem;
-  padding-left: 1rem;
-  font-size: 0.8125rem;
-}
-
-.collection-products .product-list > [role="list-item"] {
-  margin-bottom: 1.5rem !important;
-}
-
 /* Contact: native Shopify form configured as a studio correspondence page. */
 .contact-form-section img {
   width: 100%;
@@ -1146,29 +1098,6 @@ textarea:focus-visible,
   .hero-carousel-editorial.hero-carousel-page .media-wrapper > div,
   .hero-carousel-editorial.hero-carousel-page .media-wrapper img {
     height: 31.25rem !important;
-  }
-
-  .collection-header {
-    min-height: 16rem;
-  }
-
-  .collection-header .title {
-    margin-bottom: 0.625rem;
-  }
-
-  .collection-products .collection-utilities {
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .collection-products .collection-utilities .d-flex {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.25rem;
-  }
-
-  .collection-products .collection-utilities .btn {
-    margin: 0 !important;
   }
 }
 

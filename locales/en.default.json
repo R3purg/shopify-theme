@@ -25,7 +25,11 @@
       "pagination": "Pagination",
       "announcements": "Announcements",
       "slide_no": "Slide {{ number }}",
-      "scroll_down": "Scroll down"
+      "scroll_down": "Scroll down",
+      "breadcrumb": "Breadcrumb"
+    },
+    "breadcrumb": {
+      "home": "Home"
     },
     "blog": {
       "empty": "No posts found!",
@@ -137,7 +141,8 @@
     },
     "filters": {
       "btn_text": "Filters",
-      "title": "Filters",
+      "title": "Filter & Sort",
+      "in_stock_only": "In stock only",
       "reset": "Reset",
       "from": "From",
       "to": "To",
@@ -145,8 +150,8 @@
       "clear_filter": "Clear filter",
       "clear_all": "Clear all filters",
       "view_results": {
-        "one": "View {{ count }} product",
-        "other": "View {{ count }} products"
+        "one": "Show {{ count }} result",
+        "other": "Show {{ count }} results"
       }
     }
   },

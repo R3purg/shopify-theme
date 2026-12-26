@@ -1,3 +1,10 @@
+{% liquid
+  assign quote = false
+  if section.settings.style == 'quote'
+    assign quote = true
+  endif
+%}
+
 <div
   id="richtext-{{ section.id }}" 
   class="
@@ -8,9 +15,13 @@
     {{ section.settings.border_top_width | prepend: 'border-top-' }}
     {{ section.settings.border_bottom_width | prepend: 'border-bottom-' }}
     {{ section.settings.border_color }} 
-    {{ section.settings.text_align }}
-    {{ section.settings.pt | prepend: 'pt-' }} 
-    {{ section.settings.pb | prepend: 'pb-' }}
+    {% if quote %}
+      richtext--quote
+    {% else %}
+      {{ section.settings.text_align }}
+      {{ section.settings.pt | prepend: 'pt-' }}
+      {{ section.settings.pb | prepend: 'pb-' }}
+    {% endif %}
   "
   style="
     --bs-bg-opacity: {{ section.settings.bg_opacity | append: '%' }};
@@ -19,6 +30,14 @@
   <div 
     class="container" 
     style="max-width: {{ section.settings.container_max_width }}px;">
+    {% if quote %}
+      <figure class="mb-0">
+        <blockquote class="richtext-quote">{{ section.settings.title }}</blockquote>
+        {% unless section.settings.description == blank %}
+          <figcaption class="richtext-quote__author">{{ section.settings.description }}</figcaption>
+        {% endunless %}
+      </figure>
+    {% else %}
     {% unless section.settings.title == blank %}
       <h2 class="title mb-0 {{ section.settings.title_font_size }}">
         {{ section.settings.title }}
@@ -47,6 +66,7 @@
         {% endunless %}
       </div>
     {% endunless %}
+    {% endif %}
   </div>
 </div>
 
@@ -55,6 +75,17 @@
   "name": "Richtext",
   "tag": "section",
   "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "default": "standard",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "quote", "label": "Large quote" }
+      ],
+      "info": "Large quote uses the title as the quote and the description as the author. It has its own alignment and spacing and no buttons."
+    },
     {
       "type": "header",
       "content": "Styling"

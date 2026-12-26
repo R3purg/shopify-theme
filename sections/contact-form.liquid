@@ -1,3 +1,10 @@
+{% liquid
+  assign studio = false
+  if section.settings.layout == 'studio'
+    assign studio = true
+  endif
+%}
+
 <section
   id="contact-form-section-{{ section.id }}"
   class="
@@ -9,8 +16,10 @@
     {{ section.settings.border_top_width | prepend: 'border-top-' }}
     {{ section.settings.border_bottom_width | prepend: 'border-bottom-' }}
     {{ section.settings.border_color }}
-    {{ section.settings.pt | prepend: 'pt-' }}
-    {{ section.settings.pb | prepend: 'pb-' }}
+    {% unless studio %}
+      {{ section.settings.pt | prepend: 'pt-' }}
+      {{ section.settings.pb | prepend: 'pb-' }}
+    {% endunless %}
   "
   style="
     --bs-bg-opacity: {{ section.settings.bg_opacity | append: '%' }};
@@ -21,160 +30,151 @@
     class="container"
     style="max-width: {{ section.settings.container_max_width }}px"
   >
-    <div class="row {% if section.settings.layout == 'studio' %}align-items-start{% else %}align-items-center{% endif %}">
-      {% if section.settings.img != null %}
-        <div class="{% if section.settings.layout == 'studio' %}col-desktop-8{% else %}col-desktop-7{% endif %} mb-6 mb-desktop-0">
+    <div class="{% if studio %}contact-studio{% else %}row align-items-center{% endif %}">
+      {% if studio %}
+        <div>
+          {% if section.settings.img != blank %}
+            {{
+              section.settings.img
+              | image_url: width: 1400
+              | image_tag: class: 'contact-studio__img', widths: '400, 700, 1000, 1400', sizes: '(min-width: 860px) 50vw, 100vw', loading: 'eager'
+            }}
+          {% endif %}
+          {% if section.settings.header_eyebrow != blank %}
+            <p class="contact-studio__eyebrow">{{ section.settings.header_eyebrow | escape }}</p>
+          {% endif %}
+          <h1 class="contact-studio__title">{{ section.settings.header_title }}</h1>
+          <div class="contact-studio__text rte">{{ section.settings.header_description }}</div>
+          <dl class="contact-studio__details">
+            {% if section.settings.contact_email != blank %}
+              <div>
+                <dt>{{ 'general.contact_form.email' | t }}</dt>
+                <dd>
+                  <a href="mailto:{{ section.settings.contact_email | escape }}">
+                    {{- section.settings.contact_email | escape -}}
+                  </a>
+                </dd>
+              </div>
+            {% endif %}
+            {% if section.settings.contact_hours != blank %}
+              <div>
+                <dt>{{ 'general.contact_form.support_hours' | t }}</dt>
+                <dd>{{ section.settings.contact_hours | escape }}</dd>
+              </div>
+            {% endif %}
+            {% if section.settings.contact_response_time != blank %}
+              <div>
+                <dt>{{ 'general.contact_form.response_time' | t }}</dt>
+                <dd>{{ section.settings.contact_response_time | escape }}</dd>
+              </div>
+            {% endif %}
+          </dl>
+        </div>
+      {% elsif section.settings.img != blank %}
+        <div class="col-desktop-7 mb-6 mb-desktop-0">
           {% render 'image-url',
             img: section.settings.img,
             size: 900,
             orientation: section.settings.img_orientation,
             class: section.settings.img_border
           %}
-          {% if section.settings.layout == 'studio' %}
-            <div class="contact-form-section__intro">
-              {% if section.settings.header_eyebrow != blank %}
-                <p class="contact-form-section__eyebrow">{{ section.settings.header_eyebrow | escape }}</p>
-              {% endif %}
-              {% render 'section-header', class: 'text-start' %}
-              {% if section.settings.contact_email != blank
-                or section.settings.contact_hours != blank
-                or section.settings.contact_response_time != blank
-              %}
-                <dl class="contact-form-section__details">
-                  {% if section.settings.contact_email != blank %}
-                    <div>
-                      <dt>Email</dt>
-                      <dd>
-                        <a href="mailto:{{ section.settings.contact_email | escape }}">
-                          {{- section.settings.contact_email | escape -}}
-                        </a>
-                      </dd>
-                    </div>
-                  {% endif %}
-                  {% if section.settings.contact_hours != blank %}
-                    <div>
-                      <dt>Support hours</dt>
-                      <dd>{{ section.settings.contact_hours | escape }}</dd>
-                    </div>
-                  {% endif %}
-                  {% if section.settings.contact_response_time != blank %}
-                    <div>
-                      <dt>Response time</dt>
-                      <dd>{{ section.settings.contact_response_time | escape }}</dd>
-                    </div>
-                  {% endif %}
-                </dl>
-              {% endif %}
-            </div>
-          {% endif %}
         </div>
       {% endif %}
-      <div class="{% if section.settings.img == nil %}col-desktop-18{% elsif section.settings.layout == 'studio' %}col-desktop-10{% else %}col-desktop-11{% endif %}">
-        {% unless section.settings.layout == 'studio' and section.settings.img != null %}
+      <div class="{% if studio %}contact-studio__card{% elsif section.settings.img == blank %}col-desktop-18{% else %}col-desktop-11{% endif %}">
+        {% unless studio %}
           {% render 'section-header' %}
         {% endunless %}
-        {% form 'contact' %}
+        {% form 'contact', class: 'contact-form' %}
           {% if form.posted_successfully? %}
-            <p class="form-success alert alert-success mb-5" role="alert">
-              {{ 'general.contact_form.success' | t }}
-            </p>
-          {% endif %}
-          {{ form.errors | default_errors }}
-          <div class="contact-form-section__name-email">
-            <div class="form-floating mb-5">
-              <input
-                id="contact-form-name"
-                class="form-control"
-                type="text"
-                name="contact[name]"
-                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
-                placeholder="{{ 'general.contact_form.name' | t }}"
+            <div class="contact-form__success" role="status">
+              <span class="contact-form__tick" aria-hidden="true">✓</span>
+              <h2 class="contact-form__success-title">{{ 'general.contact_form.success_title' | t }}</h2>
+              <p class="mb-0">{{ 'general.contact_form.success' | t }}</p>
+            </div>
+          {% else %}
+            {{ form.errors | default_errors }}
+            <div class="contact-form__row">
+              <div class="contact-form__field">
+                <label for="contact-form-name">{{ 'general.contact_form.name' | t }}</label>
+                <input
+                  id="contact-form-name"
+                  type="text"
+                  name="contact[name]"
+                  autocomplete="name"
+                  value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                  placeholder="{{ 'general.contact_form.name_placeholder' | t }}"
+                  required
+                >
+              </div>
+              <div class="contact-form__field">
+                <label for="contact-form-email">{{ 'general.contact_form.email' | t }}</label>
+                <input
+                  id="contact-form-email"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                  placeholder="{{ 'general.contact_form.email_placeholder' | t }}"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  required
+                >
+              </div>
+            </div>
+            {% if section.settings.show_order_number %}
+              <div class="contact-form__field">
+                <label for="contact-form-order-number">
+                  {{ 'general.contact_form.order_number' | t }}
+                  <span>{{ 'general.contact_form.optional' | t }}</span>
+                </label>
+                <input
+                  id="contact-form-order-number"
+                  type="text"
+                  name="contact[order_number]"
+                  placeholder="{{ 'general.contact_form.order_number_placeholder' | t }}"
+                >
+              </div>
+            {% endif %}
+            {% if section.settings.show_topic %}
+              <div class="contact-form__field">
+                <label for="contact-form-topic">{{ 'general.contact_form.topic' | t }}</label>
+                {% comment %} Values stay in English so the store's notification emails read the same in every language. {% endcomment %}
+                <select id="contact-form-topic" name="contact[topic]">
+                  <option value="Order status">{{ 'general.contact_form.topics.order_status' | t }}</option>
+                  <option value="Sizing help">{{ 'general.contact_form.topics.sizing' | t }}</option>
+                  <option value="Returns and exchanges">{{ 'general.contact_form.topics.returns' | t }}</option>
+                  <option value="Custom colorway request">{{ 'general.contact_form.topics.colorway' | t }}</option>
+                  <option value="Something else">{{ 'general.contact_form.topics.other' | t }}</option>
+                </select>
+              </div>
+            {% endif %}
+            {% if section.settings.show_phone %}
+              <div class="contact-form__field">
+                <label for="contact-form-phone">{{ 'general.contact_form.phone' | t }}</label>
+                <input
+                  id="contact-form-phone"
+                  type="tel"
+                  name="contact[phone]"
+                  value="{{ customer.phone }}"
+                  pattern="[0-9\-]*"
+                  autocomplete="tel"
+                >
+              </div>
+            {% endif %}
+            <div class="contact-form__field">
+              <label for="contact-form-message">{{ 'general.contact_form.message' | t }}</label>
+              <textarea
+                id="contact-form-message"
+                name="contact[message]"
+                rows="5"
+                placeholder="{{ 'general.contact_form.message_placeholder' | t }}"
                 required
-              >
-              <label for="contact-form-name">
-                {{ 'general.contact_form.name' | t }}
-              </label>
+              >{{ form.body }}</textarea>
             </div>
-            <div class="form-floating mb-5">
-              <input
-                id="contact-form-email"
-                class="form-control"
-                type="email"
-                name="contact[email]"
-                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
-                placeholder="{{ 'general.contact_form.email' | t }}"
-                spellcheck="false"
-                autocapitalize="off"
-                required
-              >
-              <label for="contact-form-email">
-                {{ 'general.contact_form.email' | t }}
-              </label>
-            </div>
-          </div>
-          {% if section.settings.show_order_number %}
-            <div class="form-floating mb-5">
-              <input
-                id="contact-form-order-number"
-                class="form-control"
-                type="text"
-                name="contact[order_number]"
-                placeholder="Order number"
-              >
-              <label for="contact-form-order-number">Order number <span aria-hidden="true">(optional)</span></label>
-            </div>
+            <button type="submit" class="btn w-100 btn-primary">
+              {{ 'general.contact_form.send' | t }}
+            </button>
           {% endif %}
-          {% if section.settings.show_topic %}
-            <div class="form-floating mb-5">
-              <select id="contact-form-topic" class="form-select" name="contact[topic]" aria-label="Topic">
-                <option value="Order status">Order status</option>
-                <option value="Sizing help">Sizing help</option>
-                <option value="Returns and exchanges">Returns &amp; exchanges</option>
-                <option value="Custom colorway request">Custom colorway request</option>
-                <option value="Something else">Something else</option>
-              </select>
-              <label for="contact-form-topic">Topic</label>
-            </div>
-          {% endif %}
-          {% if section.settings.show_phone %}
-            <div class="form-floating  mb-5">
-              <input
-                id="contact-form-phone"
-                class="form-control"
-                type="tel"
-                name="contact[phone]"
-                value="{{ customer.phone }}"
-                placeholder="{{ 'general.contact_form.phone' | t }}"
-                pattern="[0-9\-]*"
-                autocomplete="tel"
-              >
-              <label for="contact-form-phone">
-                {{ 'general.contact_form.phone' | t }}
-              </label>
-            </div>
-          {% endif %}
-          <div class="form-floating mb-5">
-            <textarea
-              id="contact-form-message"
-              class="form-control"
-              name="contact[message]"
-              value="{{ customer.phone }}"
-              placeholder="{{ 'general.contact_form.message' | t }}"
-              required
-              style="height: 200px"
-            >
-              {{- form.body -}}
-            </textarea>
-            <label for="contact-form-message">
-              {{ 'general.contact_form.message' | t }}
-            </label>
-          </div>
-          <button
-            type="submit"
-            class="btn btn-lg w-100 btn-primary"
-          >
-            {{ 'general.contact_form.send' | t }}
-          </button>
         {% endform %}
       </div>
     </div>
@@ -189,6 +189,7 @@
       "type": "select",
       "id": "layout",
       "label": "Layout",
+      "info": "Studio contact has its own image shape, type sizes and spacing.",
       "default": "standard",
       "options": [
         { "value": "standard", "label": "Standard" },

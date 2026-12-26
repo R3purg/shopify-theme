@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "policies": {
+      "type": "legal-policies",
+      "settings": {
+        "eyebrow": "Policies",
+        "title": "Legal & Store Policies"
+      }
+    }
+  },
+  "order": [
+    "policies"
+  ]
+}

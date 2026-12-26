@@ -1,3 +1,10 @@
+{% liquid
+  assign centered = false
+  if section.settings.layout == 'centered'
+    assign centered = true
+  endif
+%}
+
 <div
   id="faq-{{ section.id }}" 
   class="
@@ -8,8 +15,12 @@
     {{ section.settings.border_top_width | prepend: 'border-top-' }}
     {{ section.settings.border_bottom_width | prepend: 'border-bottom-' }}
     {{ section.settings.border_color }} 
-    {{ section.settings.pt | prepend: 'pt-' }} 
-    {{ section.settings.pb | prepend: 'pb-' }}
+    {% if centered %}
+      faq--centered
+    {% else %}
+      {{ section.settings.pt | prepend: 'pt-' }}
+      {{ section.settings.pb | prepend: 'pb-' }}
+    {% endif %}
   "
   style="
     --bs-bg-opacity: {{ section.settings.bg_opacity | append: '%' }};
@@ -18,11 +29,11 @@
   <div 
     class="container" 
     style="max-width: {{ section.settings.container_max_width }}px">
-    <div class="row align-items-center">
-      <div class="col-desktop-8">
+    <div class="{% if centered %}faq__column{% else %}row align-items-center{% endif %}">
+      <div class="{% unless centered %}col-desktop-8{% endunless %}">
         {% render 'section-header' %}
       </div>
-      <div class="col-desktop-10">
+      <div class="{% unless centered %}col-desktop-10{% endunless %}">
         <div 
           id="faq-accordion-{{ section.id }}" 
           class="accordion">
@@ -100,6 +111,17 @@
   "name": "FAQs",
   "tag": "section",
   "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "side",
+      "options": [
+        { "value": "side", "label": "Heading beside questions" },
+        { "value": "centered", "label": "Centered column" }
+      ],
+      "info": "The centered column has its own spacing."
+    },
     {
       "type": "header",
       "content": "Styling"
@@ -336,7 +358,7 @@
           "type": "item",
           "settings": {
             "title": "How can I get a refund for my order?",
-            "description": "<p>If for any reason you are not completely satisfied with your purchase, within 30 days of placing your order, we will refund you for your purchase with no questions asked.</p>"
+            "description": "<p>Unworn items with tags attached can be returned within 14 days of delivery for a refund or store credit.</p>"
           }
         }
       ]

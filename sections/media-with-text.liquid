@@ -27,7 +27,11 @@
       <div 
         class="container" 
         style="max-width: {{ section.settings.container_max_width | append: 'px' }};">
-        <div class="row {% if block.settings.editorial %}align-items-tablet-center{% else %}align-items-desktop-center{% endif %} {{ block.settings.media_align_desktop }}">
+        {% assign media_align = block.settings.media_align_desktop %}
+        {% if block.settings.editorial %}
+          {% assign media_align = media_align | replace: 'desktop', 'tablet' %}
+        {% endif %}
+        <div class="row {% if block.settings.editorial %}align-items-tablet-center{% else %}align-items-desktop-center{% endif %} {{ media_align }}">
           <div class="{% if block.settings.editorial %}col-tablet-9{% else %}col-desktop-9{% endif %} mb-6 mb-desktop-0">
             {% if block.settings.external_video != blank %}
               {% liquid 

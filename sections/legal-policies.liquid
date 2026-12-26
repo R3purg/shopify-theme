@@ -1,0 +1,88 @@
+{% comment %}
+  Shows the store policies from Settings > Policies with a side table of contents.
+  The anchors (#shipping, #refunds, #privacy, #terms) can be used in menu links.
+{% endcomment %}
+
+{% liquid
+  assign anchors = 'shipping,refunds,privacy,terms' | split: ','
+  assign toc = ''
+  assign content = ''
+%}
+
+{% for anchor in anchors %}
+  {% liquid
+    case anchor
+      when 'shipping'
+        assign policy = shop.shipping_policy
+      when 'refunds'
+        assign policy = shop.refund_policy
+      when 'privacy'
+        assign policy = shop.privacy_policy
+      when 'terms'
+        assign policy = shop.terms_of_service
+    endcase
+  %}
+  {% if policy.body != blank %}
+    {% assign label_key = 'policies.' | append: anchor %}
+    {% capture toc %}{{ toc }}<li><a href="#{{ anchor }}">{{ label_key | t }}</a></li>{% endcapture %}
+    {% capture content %}
+      {{ content }}
+      <section id="{{ anchor }}" class="legal-page__policy">
+        <h2>{{ label_key | t }}</h2>
+        <div class="rte">{{ policy.body }}</div>
+      </section>
+    {% endcapture %}
+  {% endif %}
+{% endfor %}
+
+<div class="legal-page">
+  <div class="container">
+    <header class="legal-page__header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="legal-page__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      <h1 class="legal-page__title">{{ section.settings.title }}</h1>
+    </header>
+
+    {% if toc == blank %}
+      <p class="legal-page__empty">{{ 'policies.empty' | t }}</p>
+    {% else %}
+      <div class="legal-page__layout">
+        <nav class="legal-page__toc" aria-label="{{ section.settings.title | escape }}">
+          <ul class="list-unstyled mb-0">{{ toc }}</ul>
+        </nav>
+        <div>{{ content }}</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Legal policies",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "The policy text comes from Settings > Policies. Empty policies are hidden."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Policies"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Legal & Store Policies"
+    }
+  ],
+  "enabled_on": { "templates": ["page"] },
+  "presets": [
+    {
+      "name": "Legal policies"
+    }
+  ]
+}
+{% endschema %}

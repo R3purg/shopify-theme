@@ -44,11 +44,28 @@
     },
     "contact_form": {
       "name": "Name",
+      "name_placeholder": "Jane Doe",
       "email": "Email",
+      "email_placeholder": "jane@email.com",
       "phone": "Phone (optional)",
+      "order_number": "Order Number",
+      "optional": "(optional)",
+      "order_number_placeholder": "#JP-10234",
+      "topic": "Topic",
+      "topics": {
+        "order_status": "Order status",
+        "sizing": "Sizing help",
+        "returns": "Returns & exchanges",
+        "colorway": "Custom colorway request",
+        "other": "Something else"
+      },
       "message": "Message",
-      "send": "Send",
-      "success": "Thanks for contacting us. We'll get back to you as soon as possible."
+      "message_placeholder": "Tell us how we can help...",
+      "send": "Send Message",
+      "success_title": "Message sent",
+      "success": "Thanks for reaching out — we'll be in touch within 1 business day.",
+      "support_hours": "Support Hours",
+      "response_time": "Response Time"
     },
     "search": {
       "title": "Search",
@@ -131,6 +148,13 @@
       "input_label": "Password",
       "btn_label": "Enter"
     }
+  },
+  "policies": {
+    "shipping": "Shipping & Delivery",
+    "refunds": "Refund Policy",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "empty": "Our store policies are not published yet. Please contact us with any questions."
   },
   "collection": {
     "empty_html": "No products found! &nbsp; <a href=\"\/collections\/all\">View all »<\/a>",

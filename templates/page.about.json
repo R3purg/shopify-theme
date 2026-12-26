@@ -6,18 +6,11 @@
         "slide_eGdG3z": {
           "type": "slide",
           "settings": {
-            "img_mobile": "shopify:\/\/shop_images\/792705241_17965934238169020_4618502887653619332_n.jpg",
-            "img_desktop": "shopify:\/\/shop_images\/792705241_17965934238169020_4618502887653619332_n.jpg",
-            "overlay_color": "#000000",
-            "overlay_opacity": 50,
-            "overlay_blur": 0,
-            "subtitle": "OUR STORY",
-            "title": "Slow fashion, tied by hand",
-            "description": "",
-            "btn_primary_text": "",
-            "btn_primary_url": "",
-            "btn_secondary_text": "",
-            "btn_secondary_url": ""
+            "img_mobile": "shopify:\/\/shop_images\/766194224_17962253505169020_4798662981836574618_n.webp",
+            "img_desktop": "shopify:\/\/shop_images\/766194224_17962253505169020_4798662981836574618_n.webp",
+            "overlay_color": "#140C0A",
+            "overlay_opacity": 42,
+            "overlay_blur": 0
           }
         }
       },
@@ -44,7 +37,7 @@
         "media_desktop_height": 560,
         "media_adapt": false,
         "media_full": false,
-        "subtitle": "OUR STORY",
+        "subtitle": "Our Story",
         "title": "Slow fashion, tied by hand",
         "description": "",
         "btn_primary_text": "",
@@ -54,7 +47,7 @@
         "caption_max_width": "850",
         "caption_position": "carousel-caption-center",
         "subtitle_font_size": "fs-md",
-        "title_font_size": "h2",
+        "title_font_size": "h1",
         "description_font_size": "fs-lg",
         "btn_primary_color": "btn-primary",
         "btn_secondary_color": "btn-secondary",
@@ -66,6 +59,7 @@
     "c1a9b84d-66aa-4fa3-9a51-a7723c54b201": {
       "type": "richtext",
       "settings": {
+        "style": "quote",
         "bg_color": "bg-body",
         "bg_opacity": 100,
         "bg_gradient": "",
@@ -73,22 +67,12 @@
         "border_top_width": 0,
         "border_bottom_width": 0,
         "border_color": "border-body",
-        "border_opacity": 10,
-        "container_max_width": "1000",
-        "show_title": true,
-        "text_align": "text-center",
-        "title": "\"I started Jos Pyné with a single pair of needles and a mountain of merino roving — I wanted a sweater that felt like a hug. Six years later, that's still the only thing we make.\"",
-        "title_font_size": "h3",
+        "border_opacity": 100,
+        "container_max_width": "",
+        "title": "“I started Jos Pyné with a single pair of needles and a mountain of merino roving — I wanted a sweater that felt like a hug. Six years later, that's still the only thing we make.”",
         "description": "<p>— Jos, Founder<\/p>",
-        "description_font_size": "fs-md",
         "btn_primary_text": "",
-        "btn_primary_url": "",
-        "btn_primary_color": "btn-primary",
-        "btn_secondary_text": "",
-        "btn_secondary_url": "",
-        "btn_secondary_color": "btn-secondary",
-        "pt": 12,
-        "pb": 12
+        "btn_secondary_text": ""
       }
     },
     "f2c94c6d-2c24-4828-9297-8ad76531a502": {
@@ -97,40 +81,72 @@
         "slow_by_design": {
           "type": "row",
           "settings": {
-            "bg_color": "bg-body", "bg_opacity": 100, "bg_gradient": "", "text_color": "text-body", "border_top_width": 0, "border_bottom_width": 0, "border_color": "border-body", "border_opacity": 100,
-            "media_align_desktop": "", "media_border": "", "img": "shopify:\/\/shop_images\/766194224_17962253505169020_4798662981836574618_n.webp", "img_orientation": "ratio-3x4", "video_ratio": "adapt", "video_autoplay": true, "video_loop": true, "video_muted": true, "video_controls": false, "external_video": "",
-            "text_align_mobile": "text-center", "text_align_desktop": "text-desktop-start", "subtitle": "01 — SLOW BY DESIGN", "title": "One knitter, one garment, start to finish", "title_font_size": "h2", "description": "<p>Every cardigan takes roughly 14 hours of hand-knitting from cast-on to bind-off. We work in small batches, so quality never gets rushed to hit a deadline.<\/p>", "description_font_size": "fs-md", "btn_primary_text": "", "btn_primary_url": "", "btn_primary_color": "btn-primary", "btn_secondary_text": "", "btn_secondary_url": "", "btn_secondary_color": "btn-secondary", "pt": 8, "pb": 8
+            "editorial": true,
+            "bg_color": "bg-body",
+            "text_color": "text-body",
+            "media_align_desktop": "",
+            "img": "shopify:\/\/shop_images\/727158746_17955388005169020_1396144830082922304_n.jpg",
+            "text_align_mobile": "text-start",
+            "text_align_desktop": "text-desktop-start",
+            "subtitle": "01 — Slow by Design",
+            "title": "One knitter, one garment, start to finish",
+            "description": "<p>Every cardigan takes roughly 14 hours of hand-knitting from cast-on to bind-off. We work in small batches of 6–10 pieces per colorway, so quality never gets rushed to hit a deadline.<\/p>",
+            "btn_primary_text": "",
+            "btn_secondary_text": ""
           }
         },
         "wool_story": {
           "type": "row",
           "settings": {
-            "bg_color": "bg-primary", "bg_opacity": 5, "bg_gradient": "", "text_color": "text-body", "border_top_width": 0, "border_bottom_width": 0, "border_color": "border-body", "border_opacity": 100,
-            "media_align_desktop": "flex-desktop-row-reverse", "media_border": "", "img": "shopify:\/\/shop_images\/727158746_17955388005169020_1396144830082922304_n.jpg", "img_orientation": "ratio-3x4", "video_ratio": "adapt", "video_autoplay": true, "video_loop": true, "video_muted": true, "video_controls": false, "external_video": "",
-            "text_align_mobile": "text-center", "text_align_desktop": "text-desktop-start", "subtitle": "02 — WOOL WITH A STORY", "title": "Thick merino, dyed in small kettles", "title_font_size": "h2", "description": "<p>We source undyed merino roving and hand-dye every batch in small kettles. Colors shift ever so slightly from run to run — we think that's a feature, not a flaw.<\/p>", "description_font_size": "fs-md", "btn_primary_text": "", "btn_primary_url": "", "btn_primary_color": "btn-primary", "btn_secondary_text": "", "btn_secondary_url": "", "btn_secondary_color": "btn-secondary", "pt": 8, "pb": 8
+            "editorial": true,
+            "bg_color": "bg-body",
+            "text_color": "text-body",
+            "media_align_desktop": "",
+            "img": "shopify:\/\/shop_images\/728035809_17955388026169020_5318858127217234266_n.jpg",
+            "text_align_mobile": "text-start",
+            "text_align_desktop": "text-desktop-start",
+            "subtitle": "02 — Wool With a Story",
+            "title": "Thick merino, dyed in small kettles",
+            "description": "<p>We source undyed merino roving and hand-dye every batch ourselves in small kettles — which means colors shift ever so slightly from run to run. We think that's a feature, not a flaw.<\/p>",
+            "btn_primary_text": "",
+            "btn_secondary_text": ""
           }
         },
         "made_to_last": {
           "type": "row",
           "settings": {
-            "bg_color": "bg-body", "bg_opacity": 100, "bg_gradient": "", "text_color": "text-body", "border_top_width": 0, "border_bottom_width": 0, "border_color": "border-body", "border_opacity": 100,
-            "media_align_desktop": "", "media_border": "", "img": "shopify:\/\/shop_images\/765854858_17962253514169020_7023738207487192987_n.webp", "img_orientation": "ratio-3x4", "video_ratio": "adapt", "video_autoplay": true, "video_loop": true, "video_muted": true, "video_controls": false, "external_video": "",
-            "text_align_mobile": "text-center", "text_align_desktop": "text-desktop-start", "subtitle": "03 — MADE TO LAST", "title": "A piece you'll still love in ten years", "title_font_size": "h2", "description": "<p>No trend colors, no fast-fashion shortcuts. Every piece is built to be re-worn, re-loved, and eventually handed down — with our care guide included in every order.<\/p>", "description_font_size": "fs-md", "btn_primary_text": "", "btn_primary_url": "", "btn_primary_color": "btn-primary", "btn_secondary_text": "", "btn_secondary_url": "", "btn_secondary_color": "btn-secondary", "pt": 8, "pb": 8
+            "editorial": true,
+            "bg_color": "bg-body",
+            "text_color": "text-body",
+            "media_align_desktop": "",
+            "img": "shopify:\/\/shop_images\/729674397_17955885090169020_7363094756999777787_n.webp",
+            "text_align_mobile": "text-start",
+            "text_align_desktop": "text-desktop-start",
+            "subtitle": "03 — Made to Last",
+            "title": "A piece you'll still love in ten years",
+            "description": "<p>No trend colors, no fast-fashion shortcuts. Every piece is built to be re-worn, re-loved, and eventually handed down — with our care guide included in every order.<\/p>",
+            "btn_primary_text": "",
+            "btn_secondary_text": ""
           }
         }
       },
       "block_order": [
-        "slow_by_design", "wool_story", "made_to_last"
+        "slow_by_design",
+        "wool_story",
+        "made_to_last"
       ],
-      "settings": { "container_max_width": "1200" }
+      "settings": {
+        "container_max_width": "1344"
+      }
     },
     "a3e4d671-0fb8-4de8-a495-2474ce5c3303": {
       "type": "richtext",
       "settings": {
-        "bg_color": "bg-body",
+        "style": "standard",
+        "bg_color": "bg-secondary",
         "bg_opacity": 100,
         "bg_gradient": "",
-        "text_color": "text-body",
+        "text_color": "text-white",
         "border_top_width": 0,
         "border_bottom_width": 0,
         "border_color": "border-body",
@@ -145,10 +161,8 @@
         "btn_primary_url": "shopify:\/\/collections\/all",
         "btn_primary_color": "btn-primary",
         "btn_secondary_text": "",
-        "btn_secondary_url": "",
-        "btn_secondary_color": "btn-secondary",
-        "pt": 6,
-        "pb": 12
+        "pt": 14,
+        "pb": 14
       }
     }
   },

@@ -37,7 +37,7 @@
     "product_card_title_font_size": "fs-lg",
     "product_card_show_atc_form": true,
     "product_card_atc_style": "quick-view",
-    "product_card_color_swatches": "Color, color",
+    "product_card_color_swatches": "Spalva, Color, color",
     "cart_icon": "bag",
     "cart_goal_value": "USD:100, \nEUR:50",
     "cart_goal_bg_color_before": "bg-primary",

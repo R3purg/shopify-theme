@@ -3,8 +3,8 @@
     "policies": {
       "type": "legal-policies",
       "settings": {
-        "eyebrow": "Policies",
-        "title": "Legal & Store Policies"
+        "eyebrow": "Taisyklės",
+        "title": "Teisinė informacija ir parduotuvės taisyklės"
       }
     }
   },

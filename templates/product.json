@@ -26,7 +26,7 @@
           "type": "options",
           "settings": {
             "options_style": "buttons",
-            "color_swatches": "Color, color",
+            "color_swatches": "Spalva, Color, color",
             "size_guide_page": "size-guide"
           }
         },
@@ -37,7 +37,7 @@
             "show_dynamic_buttons": false,
             "atc_btn_color": "btn-primary",
             "show_price_in_button": true,
-            "stock_message": "Made to order — size and making time depend on your order.",
+            "stock_message": "Gaminama pagal užsakymą — dydis ir gamybos laikas priklauso nuo užsakymo.",
             "show_buy_btn": false,
             "pt": 0,
             "pb": 0
@@ -46,8 +46,8 @@
         "shipping": {
           "type": "collapse",
           "settings": {
-            "title": "Shipping & Delivery",
-            "description": "<p>Each piece is knitted to order, so making time depends on your order. Contact us about sizing and timing before you buy.<\/p>",
+            "title": "Pristatymas",
+            "description": "<p>Kiekvienas gaminys mezgamas pagal užsakymą, todėl gamybos laikas priklauso nuo užsakymo. Prieš pirkdami susisiekite su mumis dėl dydžio ir terminų.<\/p>",
             "product_description": false,
             "open_by_default": true
           }
@@ -55,8 +55,8 @@
         "returns": {
           "type": "collapse",
           "settings": {
-            "title": "Returns Policy",
-            "description": "<p>Easy 14-day returns on unworn items with tags attached. Store credit or refund to original payment — your choice.<\/p>",
+            "title": "Grąžinimas",
+            "description": "<p>Nedėvėtus gaminius su etiketėmis lengvai grąžinsite per 14 dienų. Parduotuvės kreditas arba pinigų grąžinimas tuo pačiu mokėjimo būdu — jūsų pasirinkimu.<\/p>",
             "product_description": false,
             "open_by_default": false
           }
@@ -64,8 +64,8 @@
         "care": {
           "type": "collapse",
           "settings": {
-            "title": "Fabric & Care",
-            "description": "<p>100% merino wool, hand-knit. Hand wash cold or dry clean, lay flat to dry, store folded rather than hung.<\/p>",
+            "title": "Sudėtis ir priežiūra",
+            "description": "<p>100 % merino vilna, megzta rankomis. Skalbti rankomis šaltame vandenyje arba valyti sausuoju būdu, džiovinti paguldžius, laikyti sulankstytą, o ne pakabintą.<\/p>",
             "product_description": false,
             "open_by_default": false
           }
@@ -112,7 +112,7 @@
         "limit": 4,
         "recommended_mode": true,
         "recommended_mode_intent": "related",
-        "header_title": "Pairs well with",
+        "header_title": "Puikiai dera",
         "header_title_font_size": "h2",
         "header_description": "",
         "header_description_font_size": "fs-md"

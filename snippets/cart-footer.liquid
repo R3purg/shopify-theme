@@ -35,8 +35,10 @@
         {{ 'cart.checkout' | t }}
       </button>
     {% endform %}
+    {% assign link_root = routes.root_url | append: '/' | replace: '//', '/' %}
+    {% assign link_start = 'href="' | append: link_root %}
     <p class="small text-center mt-3 mb-n2 fst-italic">
-      {{ 'cart.taxes_shipping_at_checkout_html' | t }}
+      {{ 'cart.taxes_shipping_at_checkout_html' | t | replace: 'href="/', link_start }}
     </p>
   </div>
 {% endif %}

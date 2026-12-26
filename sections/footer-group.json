@@ -9,29 +9,29 @@
           "type": "newsletter",
           "settings": {
             "title": "",
-            "description": "<p>Join our list for new colorways, restocks, and studio notes — one email a week, never more.</p>",
-            "button_label": "Join"
+            "description": "<p>Prenumeruokite naujienas: naujos spalvos, papildymai ir užrašai iš dirbtuvių — vienas laiškas per savaitę, ne daugiau.</p>",
+            "button_label": "Prenumeruoti"
           }
         },
         "shop": {
           "type": "menu",
           "settings": {
             "menu": "footer-shop",
-            "title": "Shop"
+            "title": "Parduotuvė"
           }
         },
         "help": {
           "type": "menu",
           "settings": {
             "menu": "footer-help",
-            "title": "Help"
+            "title": "Pagalba"
           }
         },
         "company": {
           "type": "menu",
           "settings": {
             "menu": "footer",
-            "title": "Company"
+            "title": "Informacija"
           }
         }
       },

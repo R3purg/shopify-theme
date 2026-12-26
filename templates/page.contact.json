@@ -13,12 +13,12 @@
         "border_opacity": 100,
         "container_max_width": "",
         "layout": "studio",
-        "header_title": "We'd love to hear from you",
-        "header_description": "<p>Questions about sizing, an order, or a custom colorway request — our small team reads every message.<\/p>",
-        "header_eyebrow": "Get in Touch",
+        "header_title": "Laukiame jūsų žinutės",
+        "header_description": "<p>Klausimai dėl dydžio, užsakymo ar spalvos pagal pageidavimą — kiekvieną žinutę skaito mūsų nedidelė komanda.<\/p>",
+        "header_eyebrow": "Susisiekite",
         "contact_email": "hello@jospyne.com",
-        "contact_hours": "Monday–Friday, 9am–5pm EET",
-        "contact_response_time": "We reply within 1 business day",
+        "contact_hours": "Pirmadienis–penktadienis, 9–17 val. (EET)",
+        "contact_response_time": "Atsakome per 1 darbo dieną",
         "show_order_number": true,
         "show_topic": true,
         "show_phone": false,
@@ -31,29 +31,29 @@
         "shipping": {
           "type": "item",
           "settings": {
-            "title": "How long does shipping take?",
-            "description": "<p>Every piece is knitted to order, so timing depends on your order. Send us a message for an estimate.<\/p>"
+            "title": "Kiek trunka pristatymas?",
+            "description": "<p>Kiekvienas gaminys mezgamas pagal užsakymą, todėl terminas priklauso nuo užsakymo. Parašykite mums dėl preliminaraus termino.<\/p>"
           }
         },
         "returns": {
           "type": "item",
           "settings": {
-            "title": "Can I return or exchange my order?",
-            "description": "<p>Yes — unworn items with tags attached can be returned or exchanged within 14 days of delivery. See our full <a href=\"\/policies\/refund-policy\">Refund Policy<\/a> for details.<\/p>"
+            "title": "Ar galiu grąžinti ar pakeisti užsakymą?",
+            "description": "<p>Taip — nedėvėtus gaminius su etiketėmis galima grąžinti arba pakeisti per 14 dienų nuo pristatymo. Visa informacija – <a href=\"\/policies\/refund-policy\">grąžinimo politikoje<\/a>.<\/p>"
           }
         },
         "colorways": {
           "type": "item",
           "settings": {
-            "title": "Do you offer custom colorways?",
-            "description": "<p>Occasionally! Mention it in your message and we'll let you know what's possible for our next small-batch dye run.<\/p>"
+            "title": "Ar siūlote spalvas pagal pageidavimą?",
+            "description": "<p>Kartais! Paminėkite tai žinutėje ir pranešime, kas įmanoma per kitą nedidelį dažymą.<\/p>"
           }
         },
         "care": {
           "type": "item",
           "settings": {
-            "title": "How do I care for a hand-knit piece?",
-            "description": "<p>Hand wash cold or dry clean, lay flat to dry, and store folded rather than hung to keep its shape.<\/p>"
+            "title": "Kaip prižiūrėti rankomis megztą gaminį?",
+            "description": "<p>Skalbkite rankomis šaltame vandenyje arba atiduokite į sausąją valyklą, džiovinkite paguldę ir laikykite sulankstytą, o ne pakabintą, kad neprarastų formos.<\/p>"
           }
         }
       },
@@ -75,7 +75,7 @@
         "border_opacity": 100,
         "container_max_width": "",
         "open_first_item": true,
-        "header_title": "Frequently asked questions",
+        "header_title": "Dažniausiai užduodami klausimai",
         "header_title_font_size": "h2",
         "header_description": ""
       }

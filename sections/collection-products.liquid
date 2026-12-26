@@ -62,8 +62,10 @@
 
     {% paginate collection.products by limit %}
       {% if collection.products.size == 0 %}
+        {% assign link_root = routes.root_url | append: '/' | replace: '//', '/' %}
+        {% assign link_start = 'href="' | append: link_root %}
         <p class="alert alert-primary my-10">
-          {{ 'collection.empty_html' | t }}
+          {{ 'collection.empty_html' | t | replace: 'href="/', link_start }}
         </p>
       {% else %}
         <ul class="product-list" role="list">

@@ -39,7 +39,9 @@
               <span>{{ cart.total_price | money }}</span>
             </p>
             <button type="submit" name="checkout" class="btn btn-primary w-100">{{ 'cart.checkout' | t }}</button>
-            <p class="main-cart__taxes">{{ 'cart.taxes_shipping_at_checkout_html' | t }}</p>
+            {% assign link_root = routes.root_url | append: '/' | replace: '//', '/' %}
+            {% assign link_start = 'href="' | append: link_root %}
+            <p class="main-cart__taxes">{{ 'cart.taxes_shipping_at_checkout_html' | t | replace: 'href="/', link_start }}</p>
           </div>
         {% endform %}
       </main-cart>

@@ -59,12 +59,12 @@
         "media_desktop_height": 820,
         "media_adapt": false,
         "media_full": true,
-        "subtitle": "Autumn \/ Winter Collection",
-        "title": "Wrapped in handmade warmth",
-        "description": "<p>Chunky merino sweaters and cardigans, knit one stitch at a time by hand — no two exactly alike.<\/p>",
-        "btn_primary_text": "Shop New Arrivals",
+        "subtitle": "Rudens \/ žiemos kolekcija",
+        "title": "Apgaubti rankų darbo šiluma",
+        "description": "<p>Stambaus mezgimo merino megztiniai ir kardiganai, mezgami rankomis akis po akies — nėra dviejų visiškai vienodų.<\/p>",
+        "btn_primary_text": "Peržiūrėti naujienas",
         "btn_primary_url": "shopify:\/\/collections\/new-arrivals",
-        "btn_secondary_text": "Explore Collection",
+        "btn_secondary_text": "Atraskite kolekciją",
         "btn_secondary_url": "shopify:\/\/collections\/all",
         "caption_max_width": "640",
         "caption_position": "carousel-caption-bottom",
@@ -85,28 +85,28 @@
           "type": "proposition",
           "settings": {
             "icon": "check-circle",
-            "text": "Made to order"
+            "text": "Gaminama pagal užsakymą"
           }
         },
         "returns": {
           "type": "proposition",
           "settings": {
             "icon": "check-circle",
-            "text": "Easy 14-day returns"
+            "text": "Grąžinimas per 14 dienų"
           }
         },
         "wool": {
           "type": "proposition",
           "settings": {
             "icon": "check-circle",
-            "text": "Premium merino wool"
+            "text": "Aukščiausios kokybės merino vilna"
           }
         },
         "craft": {
           "type": "proposition",
           "settings": {
             "icon": "check-circle",
-            "text": "Hand-knit in small batches"
+            "text": "Rankomis megzta mažomis partijomis"
           }
         }
       },
@@ -175,8 +175,8 @@
           "settings": {
             "collection": "cardigans",
             "img": "shopify:\/\/shop_images\/753550878_17959408326169020_1941066353556157388_n.jpg",
-            "title": "Cardigans",
-            "subtitle": "Oversized & chunky"
+            "title": "Kardiganai",
+            "subtitle": "Laisvi ir stambaus mezgimo"
           }
         },
         "sweaters": {
@@ -184,7 +184,7 @@
           "settings": {
             "collection": "sweaters",
             "img": "shopify:\/\/shop_images\/729661351_17956508514169020_8912669097023015484_n.jpg",
-            "title": "Sweaters"
+            "title": "Megztiniai"
           }
         },
         "new_arrivals": {
@@ -192,7 +192,7 @@
           "settings": {
             "collection": "new-arrivals",
             "img": "shopify:\/\/shop_images\/791245685_17965934253169020_9154528004823924947_n.jpg",
-            "title": "New Arrivals"
+            "title": "Naujienos"
           }
         }
       },
@@ -212,9 +212,9 @@
         "border_color": "border-body",
         "border_opacity": 100,
         "container_max_width": "",
-        "header_title": "Shop by collection",
+        "header_title": "Atraskite kolekcijas",
         "header_title_font_size": "h2",
-        "header_link_label": "View all",
+        "header_link_label": "Rodyti visas",
         "header_link": "shopify:\/\/collections\/all",
         "header_description": ""
       }
@@ -237,7 +237,7 @@
         "limit": 8,
         "recommended_mode": false,
         "recommended_mode_intent": "related",
-        "header_title": "Best sellers",
+        "header_title": "Populiariausi",
         "header_title_font_size": "h2",
         "header_description": ""
       }
@@ -262,12 +262,12 @@
             "img": "shopify:\/\/shop_images\/727158746_17955388005169020_1396144830082922304_n.jpg",
             "text_align_mobile": "text-start",
             "text_align_desktop": "text-desktop-start",
-            "subtitle": "Our Story",
-            "title": "Every stitch, made by hand",
+            "subtitle": "Mūsų istorija",
+            "title": "Kiekviena akis – rankomis",
             "title_font_size": "h2",
-            "description": "<p>Jos Pyné began with a single pair of needles and a love for oversized, huggable knits. Today, every sweater and cardigan is still hand-knit in small batches from thick merino wool — slow, deliberate, and made to be worn for years, not seasons.<\/p><p>No factories, no rush. Just wool, hands, and time.<\/p>",
+            "description": "<p>Jos Pyné prasidėjo nuo vienos poros virbalų ir meilės dideliems, apkabinti kviečiantiems mezginiams. Ir šiandien kiekvienas megztinis ir kardiganas mezgamas rankomis mažomis partijomis iš storos merino vilnos — lėtai, apgalvotai ir taip, kad būtų nešiojamas metų metus, o ne vieną sezoną.<\/p><p>Jokių fabrikų, jokios skubos. Tik vilna, rankos ir laikas.<\/p>",
             "description_font_size": "fs-md",
-            "btn_primary_text": "Read our full story",
+            "btn_primary_text": "Visa mūsų istorija",
             "btn_primary_url": "shopify:\/\/pages\/about",
             "btn_secondary_text": ""
           }
@@ -329,9 +329,9 @@
         "look_six"
       ],
       "settings": {
-        "title": "Shop the look, @jos.pyne",
+        "title": "Atraskite įvaizdį, @jos.pyne",
         "title_font_size": "h2",
-        "link_label": "Follow along on Instagram",
+        "link_label": "Sekite mus „Instagram“",
         "link_url": "https:\/\/www.instagram.com\/jos.pyne\/",
         "container_max_width": ""
       }

@@ -6,43 +6,43 @@
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-1": {
           "type": "item",
           "settings": {
-            "title": "Where do you ship?",
-            "description": "<p>We ship all around the world... Please provide here you own shipping information, including times, prices, options etc.<\/p>"
+            "title": "Kur siunčiate?",
+            "description": "<p>Parašykite mums ir patikslinsime pristatymą į jūsų šalį.<\/p>"
           }
         },
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-2": {
           "type": "item",
           "settings": {
-            "title": "How long will it take to receive my order",
-            "description": "<p>Every piece is knitted to order, so timing depends on your order. Contact us for an estimate.<\/p>"
+            "title": "Kiek laiko užtrunka gauti užsakymą?",
+            "description": "<p>Kiekvienas gaminys mezgamas pagal užsakymą, todėl terminas priklauso nuo užsakymo. Susisiekite dėl preliminaraus termino.<\/p>"
           }
         },
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-3": {
           "type": "item",
           "settings": {
-            "title": "What payment methods do you support?",
-            "description": "<p>We accept PayPal, Visa, MasterCard, Discover, and American Express but feel free to contact us for other payment options.<\/p>"
+            "title": "Kokius mokėjimo būdus priimate?",
+            "description": "<p>Priimame „PayPal“, „Visa“, „MasterCard“, „Discover“ ir „American Express“. Dėl kitų mokėjimo būdų susisiekite su mumis.<\/p>"
           }
         },
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-4": {
           "type": "item",
           "settings": {
-            "title": "How can I track my order?",
-            "description": "<p>We will send tracking information to the e-mail address associated with your order once the item has shipped.<\/p>"
+            "title": "Kaip sekti savo užsakymą?",
+            "description": "<p>Kai užsakymas bus išsiųstas, sekimo informaciją atsiųsime su užsakymu susietu el. pašto adresu.<\/p>"
           }
         },
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-5": {
           "type": "item",
           "settings": {
-            "title": "Can I order as a gift for someone else?",
-            "description": "<p>When ordering as a gift for someone, be sure to enter in your email address to receive all summary information but enter in the recipient’s name and shipping information. We will be sure to keep all prices and receipts out of the package.<\/p>"
+            "title": "Ar galiu užsakyti dovaną kitam žmogui?",
+            "description": "<p>Užsakydami dovaną nurodykite savo el. pašto adresą, kad gautumėte visą informaciją, o pristatymo laukuose įrašykite gavėjo vardą ir adresą. Kainų ir kvitų į siuntinį nedėsime.<\/p>"
           }
         },
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-6": {
           "type": "item",
           "settings": {
-            "title": "How can I get a refund for my order?",
-            "description": "<p>Unworn items with tags attached can be returned within 14 days of delivery for a refund or store credit.<\/p>"
+            "title": "Kaip susigrąžinti pinigus už užsakymą?",
+            "description": "<p>Nedėvėtus gaminius su etiketėmis galima grąžinti per 14 dienų nuo pristatymo ir atgauti pinigus arba gauti parduotuvės kreditą.<\/p>"
           }
         }
       },
@@ -65,9 +65,9 @@
         "border_opacity": 100,
         "container_max_width": "",
         "open_first_item": true,
-        "header_title": "FAQs",
+        "header_title": "DUK",
         "header_title_font_size": "h1",
-        "header_description": "<p>Still need to reach us? Please <a href=\"\/pages\/contact-us\" title=\"Contact us\">contact us<\/a> anytime<\/p>",
+        "header_description": "<p>Vis dar turite klausimų? Bet kada <a href=\"\/pages\/contact\" title=\"Susisiekite\">susisiekite su mumis<\/a><\/p>",
         "header_description_font_size": "fs-md",
         "pt": 11,
         "pb": 11
@@ -86,11 +86,11 @@
         "border_opacity": 10,
         "container_max_width": "900",
         "text_align": "text-center",
-        "title": "Still have questions?",
+        "title": "Dar turite klausimų?",
         "title_font_size": "h3",
-        "description": "<p>Please contact us anytime from Monday to Friday<\/p>",
+        "description": "<p>Susisiekite su mumis bet kada nuo pirmadienio iki penktadienio<\/p>",
         "description_font_size": "fs-md",
-        "btn_primary_text": "Contact us",
+        "btn_primary_text": "Susisiekti",
         "btn_primary_url": "shopify:\/\/pages\/contact",
         "btn_primary_color": "btn-primary",
         "btn_secondary_text": "",

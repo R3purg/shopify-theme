@@ -28,7 +28,7 @@
 
   for option in product.options_with_values
     assign option_name = option.name | downcase
-    if option_name contains 'size'
+    if option_name contains 'size' or option_name contains 'dyd'
       assign size_position = option.position
     elsif option.values.size > 1
       # A size alone does not identify the variant, so the shopper has to choose on the product page.

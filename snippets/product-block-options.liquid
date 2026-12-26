@@ -9,6 +9,11 @@
         assign option_handle = option.name | handleize
         assign option_name = option.name | downcase
 
+        assign is_size = false
+        if option_name contains 'size' or option_name contains 'dyd'
+          assign is_size = true
+        endif
+
         assign is_color = false
         for color_name in color_names
           assign trimmed_name = color_name | strip
@@ -24,7 +29,7 @@
             <legend>
               {{ option.name }} &mdash; <span data-option-value>{{ option.selected_value }}</span>
             </legend>
-            {% if option_name contains 'size' and block.settings.size_guide_page != blank %}
+            {% if is_size and block.settings.size_guide_page != blank %}
               <button
                 class="product-option__guide"
                 type="button"

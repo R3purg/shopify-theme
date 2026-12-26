@@ -242,7 +242,7 @@ customElements.define('swiper-slider', SwiperSlider)
 /*
   Localization form
 */
-document.querySelectorAll('.shopify-localization-form button').forEach(btn => {
+document.querySelectorAll('.shopify-localization-form button[data-iso-code]').forEach(btn => {
   btn.addEventListener('click', () => {
     btn.closest('form').querySelector('[name="country_code"]').value = btn.dataset.isoCode
     btn.closest('form').submit()

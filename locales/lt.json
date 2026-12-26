@@ -1,0 +1,280 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_content": "Pereiti prie turinio",
+      "skip_product_content": "Pereiti prie prekės informacijos",
+      "menu": "Meniu",
+      "cart": "Krepšelis",
+      "search": "Paieška",
+      "wishlist": "Norų sąrašas",
+      "recently_viewed": "Neseniai peržiūrėtos",
+      "account": "Paskyra",
+      "localization": "Šalis ir valiuta",
+      "language": "Kalba",
+      "previous": "Ankstesnis",
+      "next": "Kitas",
+      "close": "Uždaryti",
+      "remove": "Pašalinti",
+      "quantity": "Kiekis",
+      "decrease_qty": "Sumažinti kiekį",
+      "increase_qty": "Padidinti kiekį",
+      "color_options": "Spalvos",
+      "social_media_links": "Socialiniai tinklai",
+      "payment_methods": "Mokėjimo būdai",
+      "cart_items": "Prekės krepšelyje",
+      "full_screen": "Visas ekranas",
+      "pagination": "Puslapiavimas",
+      "announcements": "Pranešimai",
+      "slide_no": "Skaidrė {{ number }}",
+      "scroll_down": "Slinkti žemyn",
+      "breadcrumb": "Naršymo kelias"
+    },
+    "breadcrumb": {
+      "home": "Pradžia"
+    },
+    "meta": {
+      "tags": "pažymėta „{{ tags }}“",
+      "page": "{{ page }} puslapis"
+    },
+    "blog": {
+      "empty": "Įrašų nerasta!",
+      "count_articles": {
+        "one": "{{ count }} įrašas",
+        "few": "{{ count }} įrašai",
+        "many": "{{ count }} įrašo",
+        "other": "{{ count }} įrašų"
+      },
+      "tags_btn": "Filtruoti pagal žymą",
+      "tags_title": "Filtruoti įrašus",
+      "tags_show_all": "Rodyti visus",
+      "posted_in": "Paskelbta"
+    },
+    "contact_form": {
+      "name": "Vardas",
+      "name_placeholder": "Vardenė Pavardenė",
+      "email": "El. paštas",
+      "email_placeholder": "vardas@pastas.lt",
+      "phone": "Telefonas (neprivaloma)",
+      "order_number": "Užsakymo numeris",
+      "optional": "(neprivaloma)",
+      "order_number_placeholder": "#JP-10234",
+      "topic": "Tema",
+      "topics": {
+        "order_status": "Užsakymo būsena",
+        "sizing": "Pagalba renkantis dydį",
+        "returns": "Grąžinimas ir keitimas",
+        "colorway": "Spalva pagal pageidavimą",
+        "other": "Kita"
+      },
+      "message": "Žinutė",
+      "message_placeholder": "Parašykite, kuo galime padėti...",
+      "send": "Siųsti žinutę",
+      "success_title": "Žinutė išsiųsta",
+      "success": "Ačiū, kad parašėte — atsakysime per 1 darbo dieną.",
+      "support_hours": "Darbo laikas",
+      "response_time": "Atsakymo laikas"
+    },
+    "search": {
+      "title": "Paieška",
+      "input_label": "Ieškoti parduotuvėje...",
+      "placeholder": "Ieškoti megztinių...",
+      "btn_label": "Ieškoti",
+      "suggestions": "Pasiūlymai",
+      "products": "Prekės",
+      "collections": "Kolekcijos",
+      "articles": "Tinklaraščio įrašai",
+      "pages": "Puslapiai",
+      "results": {
+        "one": "Rastas {{ count }} rezultatas",
+        "few": "Rasti {{ count }} rezultatai",
+        "many": "Rasta {{ count }} rezultato",
+        "other": "Rasta {{ count }} rezultatų"
+      },
+      "search_for": "Ieškoti „{{ terms }}“",
+      "search_page": {
+        "title": "Paieška parduotuvėje",
+        "title_search_performed": "Paieškos rezultatai",
+        "no_results": "Pagal užklausą „{{ terms }}“ nieko nerasta. Patikrinkite rašybą arba pabandykite kitą žodį ar frazę.",
+        "results_with_count_and_term": {
+          "one": "Rastas {{ count }} rezultatas pagal „{{ terms }}“",
+          "few": "Rasti {{ count }} rezultatai pagal „{{ terms }}“",
+          "many": "Rasta {{ count }} rezultato pagal „{{ terms }}“",
+          "other": "Rasta {{ count }} rezultatų pagal „{{ terms }}“"
+        },
+        "count_products": {
+          "one": "{{ count }} prekė",
+          "few": "{{ count }} prekės",
+          "many": "{{ count }} prekės",
+          "other": "{{ count }} prekių"
+        }
+      }
+    },
+    "wishlist": {
+      "title": "Norų sąrašas",
+      "empty_html": "<p>Jūsų norų sąrašas tuščias<\/p>",
+      "continue_shopping": "Tęsti apsipirkimą",
+      "wishlist": "Norų sąrašas",
+      "add": "Įtraukti į norų sąrašą",
+      "remove": "Pašalinti iš norų sąrašo"
+    },
+    "recently_viewed": {
+      "title": "Neseniai peržiūrėtos",
+      "empty_html": "<p>Jūsų sąrašas tuščias<\/p>",
+      "continue_shopping": "Tęsti apsipirkimą",
+      "remove_all": "Pašalinti visas"
+    },
+    "newsletter": {
+      "input_label": "Įveskite el. pašto adresą...",
+      "placeholder": "Jūsų el. paštas",
+      "confirmation_text": "Ačiū, kad užsiprenumeravote. Netrukus parašysime.",
+      "submit_button": "Prenumeruoti"
+    },
+    "404_page": {
+      "title": "404 – puslapis nerastas",
+      "subtext": "Puslapis, kurio ieškote, neegzistuoja",
+      "button": "Grįžti į pradžią"
+    },
+    "times": {
+      "ago": "prieš",
+      "moments": "akimirką",
+      "second": "sek.",
+      "seconds": "sek.",
+      "minute": "min.",
+      "minutes": "min.",
+      "hour": "val.",
+      "hours": "val.",
+      "day": "d.",
+      "days": "d.",
+      "expired": "Pasiūlymas nebegalioja!"
+    },
+    "localization": {
+      "title": "Šalis ir valiuta"
+    },
+    "shop_the_look": {
+      "view_on_instagram": "Peržiūrėti „Instagram“",
+      "shop_product": "Įsigyti: {{ title }}"
+    },
+    "footer": {
+      "rights_reserved": "Visos teisės saugomos."
+    },
+    "password_page": {
+      "input_label": "Slaptažodis",
+      "btn_label": "Įeiti"
+    }
+  },
+  "policies": {
+    "shipping": "Pristatymas",
+    "refunds": "Grąžinimo politika",
+    "privacy": "Privatumo politika",
+    "terms": "Paslaugų teikimo sąlygos",
+    "empty": "Parduotuvės taisyklės dar nepaskelbtos. Jei turite klausimų, susisiekite su mumis."
+  },
+  "gift_card": {
+    "page_title": "Jūsų {{ value }} vertės dovanų kuponas parduotuvėje {{ shop }}!",
+    "heading": "Štai jūsų dovanų kuponas!",
+    "disabled": "Išjungtas",
+    "expired": "Baigė galioti {{ date }}",
+    "expires": "Galioja iki {{ date }}",
+    "remaining_html": "<small>liko<\/small> {{ balance }}",
+    "image_alt": "Dovanų kupono iliustracija",
+    "instructions": "Atsiskaitydami įveskite šį kodą, kad panaudotumėte dovanų kuponą.",
+    "start_shopping": "Pradėti apsipirkti",
+    "print": "Spausdinti",
+    "add_to_wallet": "Įtraukti į „Apple Wallet“"
+  },
+  "collection": {
+    "empty_html": "Prekių nerasta! &nbsp; <a href=\"\/collections\/all\">Rodyti visas »<\/a>",
+    "sort_by": "Rikiuoti pagal",
+    "count_products": {
+      "one": "{{ count }} prekė",
+      "few": "{{ count }} prekės",
+      "many": "{{ count }} prekės",
+      "other": "{{ count }} prekių"
+    },
+    "filters": {
+      "btn_text": "Filtrai",
+      "title": "Filtrai ir rikiavimas",
+      "in_stock_only": "Tik turimos prekės",
+      "reset": "Atstatyti",
+      "from": "Nuo",
+      "to": "Iki",
+      "view_more": "Rodyti daugiau",
+      "clear_filter": "Išvalyti filtrą",
+      "clear_all": "Išvalyti visus filtrus",
+      "view_results": {
+        "one": "Rodyti {{ count }} rezultatą",
+        "few": "Rodyti {{ count }} rezultatus",
+        "many": "Rodyti {{ count }} rezultato",
+        "other": "Rodyti {{ count }} rezultatų"
+      }
+    }
+  },
+  "product": {
+    "add_to_cart": "Į krepšelį",
+    "buy_it_now": "Pirkti dabar",
+    "save": "Sutaupote",
+    "sold_out": "Išparduota",
+    "unavilable": "Negalima įsigyti",
+    "quantity": "Kiekis",
+    "unavailable": "Negalima įsigyti",
+    "product_options": "Prekės variantai",
+    "choose_options": "Rinktis variantą",
+    "select_variant": "Pasirinkite variantą",
+    "quick_view": "Greita peržiūra",
+    "show_media": "Rodyti {{ number }} nuotrauką iš {{ total }}",
+    "size_guide": "Dydžių lentelė",
+    "count_reviews": {
+      "one": "{{ count }} atsiliepimas",
+      "few": "{{ count }} atsiliepimai",
+      "many": "{{ count }} atsiliepimo",
+      "other": "{{ count }} atsiliepimų"
+    },
+    "quick_add": "Greitai į krepšelį",
+    "added": "Įdėta ✓",
+    "add_size": "Įdėti {{ size }} dydį į krepšelį",
+    "new": "Naujiena",
+    "rating": "Įvertinimas {{ rating }} iš 5",
+    "regular_price": "Įprasta kaina",
+    "sale_price": "Kaina su nuolaida",
+    "stock_indicator": {
+      "low_stock_html": {
+        "one": "Liko tik <b>{{ count }} prekė<\/b>!",
+        "few": "Liko tik <b>{{ count }} prekės<\/b>!",
+        "many": "Liko tik <b>{{ count }} prekės<\/b>!",
+        "other": "Liko tik <b>{{ count }} prekių<\/b>!"
+      },
+      "normal_stock_html": "Šiuo metu turime <b>{{ count }} vnt.<\/b>",
+      "no_stock": "Deja, ši prekė išparduota!",
+      "untracked_stock": "Šiuo metu prekę galima įsigyti"
+    }
+  },
+  "cart": {
+    "title": "Jūsų krepšelis",
+    "update": "Atnaujinti krepšelį",
+    "empty_html": "<p>Jūsų krepšelis tuščias<\/p>",
+    "continue_shopping": "Tęsti apsipirkimą",
+    "quantity": "Kiekis",
+    "property_view_file": "Peržiūrėti failą",
+    "applied_discounts": "Pritaikytos nuolaidos",
+    "subtotal": "Tarpinė suma",
+    "taxes_shipping_at_checkout_html": "Mokesčiai ir <a href=\"\/policies\/shipping-policy\" target=\"_blank\">pristatymas<\/a> apskaičiuojami atsiskaitant",
+    "checkout": "Atsiskaityti",
+    "note": {
+      "title": "Pridėti pastabą prie užsakymo",
+      "label": "Jūsų žinutė...",
+      "button": "Išsaugoti pastabą",
+      "saved": "Pastaba išsaugota"
+    },
+    "shipping_calculator": {
+      "title": "Apskaičiuoti pristatymą",
+      "country": "Šalis",
+      "province": "Apskritis / regionas",
+      "zip": "Pašto kodas",
+      "btn_label": "Skaičiuoti",
+      "no_results": "Pristatymo būdų nerasta!"
+    },
+    "gift_upsell": {
+      "title": "Pridėti dovanų pakuotę"
+    }
+  }
+}

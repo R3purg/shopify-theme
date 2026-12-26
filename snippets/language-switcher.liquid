@@ -1,0 +1,31 @@
+{% doc %}
+  Language switcher. Renders nothing unless the store has more than one published language.
+
+  @param {string} form_class - Classes for the form
+  @param {string} button_class - Classes for each language button
+  @param {boolean} [short] - Show the language code instead of its name
+
+  @example
+  {% render 'language-switcher', form_class: 'd-flex', button_class: 'nav-link', short: true %}
+{% enddoc %}
+
+{% if localization.available_languages.size > 1 %}
+  {% form 'localization', class: form_class %}
+    {% for language in localization.available_languages %}
+      <button
+        type="submit"
+        name="language_code"
+        value="{{ language.iso_code }}"
+        lang="{{ language.iso_code }}"
+        class="{{ button_class }} {% if language.iso_code == localization.language.iso_code %}active{% endif %}"
+        {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}>
+        {% if short %}
+          <span aria-hidden="true">{{ language.iso_code | upcase }}</span>
+          <span class="visually-hidden">{{ language.endonym_name }}</span>
+        {% else %}
+          {{ language.endonym_name | capitalize }}
+        {% endif %}
+      </button>
+    {% endfor %}
+  {% endform %}
+{% endif %}

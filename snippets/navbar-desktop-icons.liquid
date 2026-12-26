@@ -1,4 +1,11 @@
 <ul class="nav-desktop-icons nav justify-content-end flex-nowrap">
+  {% if localization.available_languages.size > 1 %}
+    <li class="nav-item me-1">
+      <div role="group" aria-label="{{ 'general.accessibility.language' | t }}">
+        {% render 'language-switcher', form_class: 'd-flex', button_class: 'nav-link border-0 bg-transparent px-1 small', short: true %}
+      </div>
+    </li>
+  {% endif %}
   {% if localization.available_countries.size > 1 %}
     <li class="nav-item me-1">
       <a

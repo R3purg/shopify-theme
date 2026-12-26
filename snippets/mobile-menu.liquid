@@ -63,6 +63,13 @@
           </a>
         </li>
       {% endif %}
+      {% if localization.available_languages.size > 1 %}
+        <li>
+          <div role="group" aria-label="{{ 'general.accessibility.language' | t }}">
+            {% render 'language-switcher', form_class: 'd-flex gap-3', button_class: 'mobile-menu__link border-0 bg-transparent w-auto px-0' %}
+          </div>
+        </li>
+      {% endif %}
     </ul>
 
     {% if block.settings.social_icons %}

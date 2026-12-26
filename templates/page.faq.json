@@ -14,7 +14,7 @@
           "type": "item",
           "settings": {
             "title": "How long will it take to receive my order",
-            "description": "<p>This depends on whether it is an International or a Domestic order. All orders within the U.S. are considered domestic orders and they are shipped and delivered within 2-5 business days. Please see International Orders for more details.<\/p>"
+            "description": "<p>Every piece is knitted to order, so timing depends on your order. Contact us for an estimate.<\/p>"
           }
         },
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-3": {
@@ -28,7 +28,7 @@
           "type": "item",
           "settings": {
             "title": "How can I track my order?",
-            "description": "<p>We will send tracking information to the e-mail address associated with your order once the item has shipped. If you have not received your tracking information and it has been over 2 business day, please contact us at (012) 123 - 4567<\/p>"
+            "description": "<p>We will send tracking information to the e-mail address associated with your order once the item has shipped.<\/p>"
           }
         },
         "template--15846749896843__91492711-8ea6-4c3d-b346-30c8b72100ec-item-5": {

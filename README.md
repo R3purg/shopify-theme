@@ -36,6 +36,6 @@ The legal page has anchors for menu links: `/pages/legal#shipping`, `#refunds`, 
 
 **Policies** (Settings > Policies): the legal page shows the shipping, refund, privacy and terms policies. The returns window is 14 days.
 
-**Products:** options named `Size` and `Color`, color swatches, a product type, and the tag `new` for the "New" badge. Star ratings need a reviews app. Filters and recommendations are configured in the Search & Discovery app.
+**Products:** an option named `Color`, color swatches, a product type, and the tag `new` for the "New" badge. Pieces are made to order with custom sizing, so there is no `Size` option (the size guide link only appears when a product has one). Star ratings need a reviews app. Filters and recommendations are configured in the Search & Discovery app.
 
 **Home page:** the stats row is hidden. Enable it in the theme editor once its figures are confirmed.

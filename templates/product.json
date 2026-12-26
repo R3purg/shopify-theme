@@ -37,7 +37,7 @@
             "show_dynamic_buttons": false,
             "atc_btn_color": "btn-primary",
             "show_price_in_button": true,
-            "stock_message": "In stock — ships in 2–4 business days, hand-finished to order.",
+            "stock_message": "Made to order — size and making time depend on your order.",
             "show_buy_btn": false,
             "pt": 0,
             "pb": 0
@@ -47,7 +47,7 @@
           "type": "collapse",
           "settings": {
             "title": "Shipping & Delivery",
-            "description": "<p>Ships in 2–4 business days from our studio. Standard delivery takes 5–8 business days; free on orders over $150.<\/p>",
+            "description": "<p>Each piece is knitted to order, so making time depends on your order. Contact us about sizing and timing before you buy.<\/p>",
             "product_description": false,
             "open_by_default": true
           }

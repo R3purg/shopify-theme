@@ -14,9 +14,10 @@ class Cart extends HTMLElement {
     )
 
     this.querySelectorAll('.btn-line-item-remove').forEach(btn =>
-      btn.addEventListener('click', () =>
+      btn.addEventListener('click', event => {
+        event.preventDefault()
         this.change(btn.dataset.lineItemKey, 0)
-      )
+      })
     )
 
     this.showOffcanvasIfUrl()
@@ -134,6 +135,23 @@ class Cart extends HTMLElement {
   }
 }
 customElements.define('cart-container', Cart)
+
+// The cart page reuses the drawer's line items, but submits them as a normal form.
+class MainCart extends HTMLElement {
+  constructor () {
+    super()
+
+    const form = this.querySelector('form')
+    this.querySelectorAll('[name="updates[]"]').forEach(input =>
+      input.addEventListener('change', () => form.requestSubmit(form.querySelector('[name="update"]')))
+    )
+
+    // Changes made in the drawer must show on the page behind it.
+    window.addEventListener('kt.cart.changed', () => window.location.reload())
+    window.addEventListener('kt.cart.added', () => window.location.reload())
+  }
+}
+customElements.define('main-cart', MainCart)
 
 class CartNote extends HTMLElement {
   constructor () {

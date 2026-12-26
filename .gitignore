@@ -3,3 +3,5 @@ node_modules
 config.yml
 .DS_Store
 package-lock.json
+.shopify-theme-dev.log
+.shopify-theme-dev.pid

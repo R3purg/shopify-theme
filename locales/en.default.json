@@ -31,6 +31,10 @@
     "breadcrumb": {
       "home": "Home"
     },
+    "meta": {
+      "tags": "tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
     "blog": {
       "empty": "No posts found!",
       "count_articles": {
@@ -156,6 +160,19 @@
     "terms": "Terms of Service",
     "empty": "Our store policies are not published yet. Please contact us with any questions."
   },
+  "gift_card": {
+    "page_title": "Here's your {{ value }} gift card for {{ shop }}!",
+    "heading": "Here's your gift card!",
+    "disabled": "Disabled",
+    "expired": "Expired on {{ date }}",
+    "expires": "Expires on {{ date }}",
+    "remaining_html": "{{ balance }} <small>left</small>",
+    "image_alt": "Gift card illustration",
+    "instructions": "Use this code at checkout to redeem your gift card.",
+    "start_shopping": "Start Shopping",
+    "print": "Print",
+    "add_to_wallet": "Add To Apple Wallet"
+  },
   "collection": {
     "empty_html": "No products found! &nbsp; <a href=\"\/collections\/all\">View all »<\/a>",
     "sort_by": "Sort by",
@@ -216,6 +233,7 @@
   },
   "cart": {
     "title": "Your Cart",
+    "update": "Update cart",
     "empty_html": "<p>Your cart is currently empty<\/p>",
     "continue_shopping": "Continue Shopping",
     "quantity": "Quantity",

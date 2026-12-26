@@ -742,7 +742,7 @@ textarea:focus-visible,
 }
 
 @media (min-width: 600px) {
-  .collection-tile:first-child {
+  .collection-tiles__grid .collection-tile:first-child {
     grid-column: span 2;
     aspect-ratio: 16 / 11;
   }
@@ -788,13 +788,80 @@ textarea:focus-visible,
   opacity: 0.85;
 }
 
-.collection-tile:first-child .collection-tile__caption {
+.collection-tiles__grid .collection-tile:first-child .collection-tile__caption {
   bottom: 1.625rem;
   left: 1.75rem;
 }
 
-.collection-tile:first-child .collection-tile__title {
+.collection-tiles__grid .collection-tile:first-child .collection-tile__title {
   font-size: 1.75rem;
+}
+
+/* Collections list and cart pages */
+.list-collections,
+.main-cart {
+  padding: 3.75rem 0 6.25rem;
+}
+
+.list-collections__title,
+.main-cart__title {
+  margin-bottom: 2.25rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.625rem);
+  text-align: center;
+}
+
+.list-collections__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.25rem, 1fr));
+  gap: 1.25rem;
+}
+
+.main-cart__empty {
+  text-align: center;
+}
+
+.main-cart__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: 3rem;
+  max-width: 62.5rem;
+  margin: 0 auto;
+}
+
+.main-cart__note-label {
+  display: block;
+  margin: 1.5rem 0 0.4375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.main-cart__summary {
+  padding: 1.75rem;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.main-cart__subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.main-cart__discount,
+.main-cart__taxes {
+  font-size: 0.8125rem;
+}
+
+.main-cart__taxes {
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+
+.main-cart__express {
+  max-width: 62.5rem;
+  margin: 1.5rem auto 0;
 }
 
 /* Product rows and grids */

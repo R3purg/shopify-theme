@@ -108,13 +108,13 @@
                 {% render 'svg-icons', icon: 'plus', size: 14 %}
               </button>
             </div>
-            <button 
+            <a
               class="btn btn-line-item-remove btn-icon"
-              type="button"
+              href="{{ line_item.url_to_remove }}"
               data-line-item-key="{{ line_item.key }}"
               aria-label="{{ 'general.accessibility.remove' | t }}">
               {% render 'svg-icons', icon: 'remove', size: 16 %}
-            </button>
+            </a>
           </div>
         </div>
       </li>

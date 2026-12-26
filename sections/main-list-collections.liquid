@@ -1,0 +1,46 @@
+<section class="list-collections">
+  <div class="container">
+    <h1 class="list-collections__title">{{ section.settings.title }}</h1>
+
+    {% paginate collections by 24 %}
+      <div class="list-collections__grid">
+        {% for collection in collections %}
+          {% assign image = collection.image | default: collection.products.first.featured_image %}
+          <a class="collection-tile" href="{{ collection.url }}">
+            {% if image %}
+              {{
+                image
+                | image_url: width: 900
+                | image_tag: class: 'collection-tile__img', widths: '360, 540, 720, 900', sizes: '(min-width: 860px) 33vw, 100vw', loading: 'lazy', alt: ''
+              }}
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag: 'collection-tile__img' }}
+            {% endif %}
+            <span class="collection-tile__caption">
+              <span class="collection-tile__title">{{ collection.title }}</span>
+              <span class="collection-tile__subtitle">
+                {{- 'collection.count_products' | t: count: collection.products_count -}}
+              </span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Collections"
+    }
+  ],
+  "enabled_on": { "templates": ["list-collections"] }
+}
+{% endschema %}

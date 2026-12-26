@@ -1,0 +1,58 @@
+<section class="main-cart">
+  <div class="container">
+    <h1 class="main-cart__title">{{ 'cart.title' | t }}</h1>
+
+    {% if cart.item_count == 0 %}
+      <div class="main-cart__empty">
+        {{ 'cart.empty_html' | t }}
+        <a class="btn btn-primary" href="{{ routes.all_products_collection_url }}">
+          {{ 'cart.continue_shopping' | t }}
+        </a>
+      </div>
+    {% else %}
+      <main-cart class="main-cart__body">
+        {% form 'cart', cart, class: 'main-cart__form' %}
+          <div>
+            {% render 'cart-items' %}
+            {% comment %} Keep this first: pressing Enter in a quantity field must update, not check out. {% endcomment %}
+            <button type="submit" name="update" class="btn btn-outline-secondary">{{ 'cart.update' | t }}</button>
+            {% if settings.cart_note_show %}
+              <label class="main-cart__note-label" for="main-cart-note">{{ 'cart.note.title' | t }}</label>
+              <textarea
+                id="main-cart-note"
+                class="form-control"
+                name="note"
+                rows="3"
+                placeholder="{{ 'cart.note.label' | t }}">{{ cart.note }}</textarea>
+            {% endif %}
+          </div>
+
+          <div class="main-cart__summary">
+            {% for discount in cart.cart_level_discount_applications %}
+              <p class="main-cart__discount">
+                {% render 'svg-icons', icon: 'tag', size: 12 %}
+                {{ discount.title }} (-{{ discount.total_allocated_amount | money }})
+              </p>
+            {% endfor %}
+            <p class="main-cart__subtotal">
+              <span>{{ 'cart.subtotal' | t }}</span>
+              <span>{{ cart.total_price | money }}</span>
+            </p>
+            <button type="submit" name="checkout" class="btn btn-primary w-100">{{ 'cart.checkout' | t }}</button>
+            <p class="main-cart__taxes">{{ 'cart.taxes_shipping_at_checkout_html' | t }}</p>
+          </div>
+        {% endform %}
+      </main-cart>
+      {% if additional_checkout_buttons %}
+        <div class="main-cart__express">{{ content_for_additional_checkout_buttons }}</div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "enabled_on": { "templates": ["cart"] }
+}
+{% endschema %}
